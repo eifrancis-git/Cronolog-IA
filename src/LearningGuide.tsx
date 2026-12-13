@@ -576,7 +576,7 @@ export default function LearningGuide() {
                       aria-hidden="true"
                     />
                     <span>
-                      {label}
+                      {index + 1}. {label}
                       {reviewed.includes(index) && <span className="sr-only">, revisado</span>}
                     </span>
                     {reviewed.includes(index) ? (
@@ -597,7 +597,7 @@ export default function LearningGuide() {
             >
               {lessons.map(({ label }, index) => (
                 <option key={label} value={index}>
-                  {label}
+                  {index + 1}. {label}
                   {reviewed.includes(index) ? " (revisado)" : ""}
                 </option>
               ))}
@@ -608,10 +608,11 @@ export default function LearningGuide() {
             className={`card guide-card ${formats[active % formats.length]}`}
             aria-labelledby="guide-lesson-title"
           >
-            <span className="card-badge">
-              <Glyph name="book" size={16} /> Capítulo
-            </span>
             <h3 id="guide-lesson-title" tabIndex={-1} ref={headingRef}>
+              <span className="card-badge">
+                <Glyph name="book" size={16} /> Capítulo {active + 1}
+              </span>
+              <span className="sr-only">: </span>
               {lesson.title}
             </h3>
             <p className="guide-lead">{lesson.lead}</p>
