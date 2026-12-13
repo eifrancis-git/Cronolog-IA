@@ -12,8 +12,6 @@ const icons = {
     </>
   ),
   arrowDown: <path d="M12 4v15m-6-6 6 6 6-6" />,
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  close: <path d="m6 6 12 12M18 6 6 18" />,
   brain: (
     <>
       <path d="M12 6a3 3 0 0 0-5.85-.94A4 4 0 0 0 4.3 12 4 4 0 0 0 7 19a2.7 2.7 0 0 0 5-1.5zm0 0a3 3 0 0 1 5.85-.94A4 4 0 0 1 19.7 12a4 4 0 0 1-2.7 7 2.7 2.7 0 0 1-5-1.5" />
@@ -87,13 +85,6 @@ function Icon({ name, size = 20 }: { name: keyof typeof icons; size?: number }) 
     </svg>
   );
 }
-
-const navItems = [
-  ["definicion", "¿Qué es?"],
-  ["evolucion", "Evolución"],
-  ["aplicaciones", "Aplicaciones"],
-  ["importancia", "Importancia"],
-];
 
 const milestones = [
   {
@@ -310,59 +301,18 @@ function Timeline() {
 }
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div id="inicio">
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
       <header className="site-header">
-        <div
-          className="site-nav shell"
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && menuOpen) {
-              setMenuOpen(false);
-              document.getElementById("menu-toggle")?.focus();
-            }
-          }}
-        >
-          <a className="brand" href="#inicio" onClick={() => setMenuOpen(false)}>
+        <div className="site-header-inner shell">
+          <a className="brand" href="#inicio">
             <span className="brand-mark">
               <Icon name="chip" size={22} />
             </span>{" "}
             Cronolog-<span className="brand-accent">IA</span>
-          </a>
-          <button
-            type="button"
-            id="menu-toggle"
-            className="menu-toggle"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-            aria-controls="main-nav"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <Icon name={menuOpen ? "close" : "menu"} size={24} />
-          </button>
-          <nav
-            id="main-nav"
-            className={menuOpen ? "nav-links is-open" : "nav-links"}
-            aria-label="Navegación principal"
-          >
-            {navItems.map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-                {label}
-              </a>
-            ))}
-            <a className="mobile-reflection" href="#ruta" onClick={() => setMenuOpen(false)}>
-              Ruta de aprendizaje
-            </a>
-            <a className="mobile-reflection" href="#fuentes" onClick={() => setMenuOpen(false)}>
-              Síntesis y fuentes
-            </a>
-          </nav>
-          <a className="header-link" href="#ruta">
-            Ruta de aprendizaje <Icon name="arrowDown" size={15} />
           </a>
         </div>
       </header>
@@ -374,9 +324,9 @@ export default function App() {
               <span /> GUÍA VISUAL INTERACTIVA
             </p>
             <h1 id="hero-title">
-              <span>Cronolog</span>
-              <span>
-                -IA
+              <span>Inteligencia</span>{" "}
+              <span className="hero-title-accent">
+                Artificial
                 <svg className="title-spark" viewBox="0 0 62 67" fill="none" aria-hidden="true">
                   <path
                     d="m13 29 4-17m12 21 20-21m-9 36 17-2"
@@ -385,14 +335,12 @@ export default function App() {
                     strokeLinecap="round"
                   />
                 </svg>
-              </span>
+              </span>{" "}
+              <span className="hero-title-tail">y su evolución</span>
             </h1>
             <p className="hero-subtitle">
-              <Icon name="sparkle" size={18} /> Inteligencia artificial y su evolución
-            </p>
-            <p className="hero-description">
-              De los primeros modelos a la IA generativa: qué puede hacer, cómo ha evolucionado y
-              qué aporta a la educación.
+              <Icon name="sparkle" size={18} /> De sus fundamentos teóricos a la era generativa:
+              guía interactiva para comprender su impacto
             </p>
             <a href="#definicion" className="hero-link">
               Empezar a explorar{" "}
