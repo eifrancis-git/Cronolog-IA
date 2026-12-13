@@ -610,13 +610,8 @@
   cursor: default;
 }
 .card.further-reading {
-  display: block;
-}
-.further-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  --accent: var(--lilac);
+  margin-bottom: 29px;
 }
 .further-kicker {
   display: block;

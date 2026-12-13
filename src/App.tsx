@@ -174,18 +174,12 @@ const milestones = [
     text: "Anthropic presenta Claude, un asistente conversacional capaz de resumir textos, responder preguntas y ayudar con la redacción.",
     source: "Anthropic, 2023",
   },
-  {
-    year: "2024",
-    name: "Competencias UNESCO",
-    text: "UNESCO publica marcos de competencias para docentes y estudiantes que orientan conocimientos, habilidades y valores para un uso responsable y centrado en las personas.",
-    source: "Miao y Cukurova, 2024; Miao et al., 2024",
-  },
 ];
 
 const eras = [
   { label: "1950–1966", start: 0, end: 5 },
   { label: "1970–2016", start: 5, end: 9 },
-  { label: "2017–2024", start: 9, end: 14 },
+  { label: "2017–2023", start: 9, end: milestones.length },
 ];
 const milestoneColors = ["var(--lilac)", "var(--lime)", "var(--orange)", "var(--cyan)"];
 
@@ -193,12 +187,14 @@ function Card({
   id,
   className,
   title,
+  description,
   icon,
   children,
 }: {
   id: string;
   className: string;
   title: string;
+  description: string;
   icon: keyof typeof icons;
   children?: ReactNode;
 }) {
@@ -207,7 +203,10 @@ function Card({
       <div className="card-badge map-card-badge" aria-hidden="true">
         <Icon name={icon} size={18} />
       </div>
-      <h2 id={`${id}-title`}>{title}</h2>
+      <div className="map-card-copy">
+        <h2 id={`${id}-title`}>{title}</h2>
+        <p>{description}</p>
+      </div>
       {children}
     </section>
   );
@@ -218,11 +217,18 @@ function Timeline() {
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const { start, end } = eras[era];
+  const visibleMilestones = milestones.slice(start, end);
   const active = preview ?? selected;
   const detail = milestones[active];
 
   return (
-    <Card id="evolucion" className="timeline-card" title="La historia de la IA" icon="clock">
+    <Card
+      id="evolucion"
+      className="timeline-card"
+      title="Evolución de la IA"
+      description="Explora los hitos que marcaron el camino desde Turing hasta los asistentes conversacionales."
+      icon="clock"
+    >
       <div className="era-switch" role="group" aria-label="Períodos de la línea de tiempo">
         {eras.map((period, index) => (
           <button
@@ -242,10 +248,10 @@ function Timeline() {
       </div>
       <ol
         className="timeline-track"
-        style={{ "--milestone-count": end - start } as CSSProperties}
+        style={{ "--milestone-count": visibleMilestones.length } as CSSProperties}
         onPointerLeave={() => setPreview(null)}
       >
-        {milestones.slice(start, end).map((milestone, localIndex) => {
+        {visibleMilestones.map((milestone, localIndex) => {
           const index = start + localIndex;
           return (
             <li
@@ -325,7 +331,7 @@ export default function App() {
             <span className="brand-mark">
               <Icon name="chip" size={22} />
             </span>{" "}
-            Atlas<span className="brand-accent">IA</span>
+            Cronolog-<span className="brand-accent">IA</span>
           </a>
           <button
             type="button"
@@ -351,7 +357,7 @@ export default function App() {
             <a className="mobile-reflection" href="#ruta" onClick={() => setMenuOpen(false)}>
               Ruta de aprendizaje
             </a>
-            <a className="mobile-reflection" href="#reflexion" onClick={() => setMenuOpen(false)}>
+            <a className="mobile-reflection" href="#fuentes" onClick={() => setMenuOpen(false)}>
               Síntesis y fuentes
             </a>
           </nav>
@@ -368,19 +374,21 @@ export default function App() {
               <span /> GUÍA VISUAL INTERACTIVA
             </p>
             <h1 id="hero-title">
-              <span>Inteligencia</span>
-              <span>Artificial</span>
-              <svg className="title-spark" viewBox="0 0 62 67" fill="none" aria-hidden="true">
-                <path
-                  d="m13 29 4-17m12 21 20-21m-9 36 17-2"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <span>Cronolog</span>
+              <span>
+                -IA
+                <svg className="title-spark" viewBox="0 0 62 67" fill="none" aria-hidden="true">
+                  <path
+                    d="m13 29 4-17m12 21 20-21m-9 36 17-2"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
             <p className="hero-subtitle">
-              <Icon name="sparkle" size={18} /> Y SU EVOLUCIÓN
+              <Icon name="sparkle" size={18} /> Inteligencia artificial y su evolución
             </p>
             <p className="hero-description">
               De los primeros modelos a la IA generativa: qué puede hacer, cómo ha evolucionado y
@@ -413,6 +421,7 @@ export default function App() {
             id="definicion"
             className="definition-card map-card"
             title="¿Qué es la IA?"
+            description="Sistemas que reconocen patrones, hacen predicciones o generan contenido a partir de datos."
             icon="brain"
           >
             <RobotArt />
@@ -422,6 +431,7 @@ export default function App() {
             id="dato-clave"
             className="highlight-card map-card"
             title="La IA no empezó con ChatGPT."
+            description="Décadas de investigación hicieron posibles los asistentes que conocemos hoy."
             icon="bolt"
           >
             <TrendArt />
@@ -432,6 +442,7 @@ export default function App() {
             id="aplicaciones"
             className="applications-card map-card"
             title="La IA en la educación"
+            description="Puede ayudar a practicar, preparar materiales, investigar y mejorar la accesibilidad."
             icon="grid"
           >
             <div className="application-grid" aria-hidden="true">
@@ -454,6 +465,7 @@ export default function App() {
             id="importancia"
             className="importance-card map-card"
             title="Un apoyo, no un sustituto"
+            description="Verificar la información y decidir cómo usarla siguen siendo tareas humanas."
             icon="shield"
           >
             <GlobeArt />

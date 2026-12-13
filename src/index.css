@@ -98,6 +98,7 @@
 
 .brand-mark {
   display: grid;
+  flex: none;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -110,7 +111,6 @@
 
 .brand-accent {
   color: #c490fa;
-  margin-left: 3px;
 }
 
 .nav-links {
@@ -213,7 +213,7 @@
   letter-spacing: -0.068em;
 }
 
-.hero h1 span {
+.hero h1 > span {
   position: relative;
   display: block;
   color: #fff;
@@ -222,7 +222,8 @@
   text-shadow: 3px 4px 0 #6e5b82;
 }
 
-.hero h1 span:nth-child(2) {
+.hero h1 > span:nth-child(2) {
+  width: max-content;
   color: #c490fa;
   text-shadow: 3px 4px 0 #68438c;
 }
@@ -230,10 +231,10 @@
 .title-spark {
   position: absolute;
   width: clamp(37px, 4vw, 60px);
-  right: -5%;
-  top: 48%;
+  left: calc(100% + 9px);
+  top: 0;
   color: var(--yellow);
-  transform: translateX(-65%) rotate(10deg);
+  transform: rotate(10deg);
 }
 
 .hero-subtitle {
@@ -245,12 +246,14 @@
   color: var(--ink);
   background: var(--yellow);
   box-shadow: 0 3px 0 #977315;
-  font: 800 15px/1.1 var(--display);
-  letter-spacing: 0.08em;
+  font: 800 clamp(11px, 1.55vw, 15px)/1.15 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   transform: rotate(-2deg);
 }
 
 .hero-subtitle svg {
+  flex: none;
   fill: var(--ink);
 }
 
@@ -443,6 +446,11 @@
   align-items: center;
   gap: 10px 16px;
   min-height: 158px;
+}
+
+.map-card-copy p {
+  max-width: 48ch;
+  line-height: 1.5;
 }
 
 .robot-art {
@@ -678,6 +686,14 @@
   background-image: linear-gradient(105deg, white 45%, #f3e6ff);
 }
 
+.reflection-card .card-badge {
+  background: var(--yellow);
+}
+
+.reflection-card p {
+  max-width: 58ch;
+}
+
 .spark-art {
   width: clamp(65px, 12vw, 143px);
 }
@@ -704,10 +720,10 @@
     width: calc(100% - 48px);
   }
   .site-nav {
-    gap: 16px;
+    gap: 13px;
   }
   .nav-links {
-    gap: 19px;
+    gap: clamp(12px, 2vw, 19px);
   }
   .hero {
     padding-block: 36px 29px;
@@ -804,11 +820,11 @@
   .hero h1 {
     font-size: clamp(50px, 14.4vw, 79px);
   }
-  .hero h1 span {
+  .hero h1 > span {
     -webkit-text-stroke-width: 2px;
     text-shadow: 2px 3px 0 #6e5b82;
   }
-  .hero h1 span:nth-child(2) {
+  .hero h1 > span:nth-child(2) {
     text-shadow: 2px 3px 0 #68438c;
   }
   .hero-description {
@@ -861,15 +877,20 @@
     margin: 17px 0 0;
   }
   .timeline-track::before {
-    top: 23px;
-    bottom: 23px;
-    left: 12px;
-    right: auto;
-    width: 2px;
-    height: auto;
+    display: none;
   }
   .timeline-track li {
     position: relative;
+    display: flow-root;
+  }
+  .timeline-track li:not(:last-child)::before {
+    position: absolute;
+    top: 24px;
+    bottom: -24px;
+    left: 12px;
+    width: 2px;
+    background: #e1d9ec;
+    content: "";
   }
   .milestone {
     flex-direction: row;

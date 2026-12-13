@@ -432,22 +432,17 @@ function MiniQuiz() {
 function FurtherReading() {
   return (
     <section
-      id="reflexion"
-      className="card reflection-card further-reading"
+      id="fuentes"
+      className="card further-reading"
       aria-labelledby="reading-title"
       tabIndex={-1}
     >
-      <div className="further-heading">
-        <div>
-          <span className="further-kicker">PARA CONSULTAR MÁS</span>
-          <h2 id="reading-title">Síntesis y fuentes</h2>
-        </div>
-        <SparkArt />
-      </div>
+      <span className="further-kicker">PARA CONSULTAR MÁS</span>
+      <h2 id="reading-title">Síntesis y fuentes</h2>
       <div className="further-topics">
         <details className="guide-topic">
           <summary>
-            <span>El criterio sigue siendo humano</span>
+            <span>Síntesis del aprendizaje</span>
             <span className="guide-topic-plus">
               <Glyph name="plus" size={16} />
             </span>
@@ -490,6 +485,27 @@ function FurtherReading() {
           </div>
         </details>
       </div>
+    </section>
+  );
+}
+
+function FinalReflection() {
+  return (
+    <section
+      id="reflexion"
+      className="card reflection-card"
+      aria-labelledby="reflection-title"
+      tabIndex={-1}
+    >
+      <span className="card-badge">Reflexión final</span>
+      <div>
+        <h2 id="reflection-title">El criterio sigue siendo humano</h2>
+        <p>
+          La IA puede sugerir una respuesta. Decidir si es fiable, si ayuda a aprender y cuándo
+          conviene prescindir de ella sigue siendo responsabilidad de las personas.
+        </p>
+      </div>
+      <SparkArt />
     </section>
   );
 }
@@ -643,6 +659,7 @@ export default function LearningGuide() {
       </section>
       <MiniQuiz />
       <FurtherReading />
+      <FinalReflection />
     </>
   );
 }
