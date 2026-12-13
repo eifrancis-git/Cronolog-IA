@@ -13,7 +13,7 @@ export const platforms: Platform[][] = [
   [
     {
       name: "ChatGPT · OpenAI",
-      icon: "conversation",
+      icon: "chatgpt",
       url: "https://chatgpt.com/",
       function:
         "Asistente conversacional para explicar, proponer actividades, redactar borradores y, según las funciones habilitadas, analizar archivos o generar imágenes.",
@@ -23,7 +23,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Gemini · Google",
-      icon: "sparkles",
+      icon: "gemini",
       url: "https://gemini.google.com/",
       function:
         "Asistente multimodal que trabaja con texto y, según la función, imágenes, audio, archivos y servicios de Google.",
@@ -33,7 +33,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Claude · Anthropic",
-      icon: "writing",
+      icon: "claude",
       url: "https://claude.ai/",
       function:
         "Asistente orientado a redactar, explicar, analizar y trabajar con documentos. Anthropic ofrece iniciativas como Claude for Education y Claude for Teachers.",
@@ -45,7 +45,7 @@ export const platforms: Platform[][] = [
   [
     {
       name: "NotebookLM · Google",
-      icon: "notebook",
+      icon: "notebooklm",
       url: "https://notebooklm.google.com/",
       function:
         "Permite reunir fuentes compatibles y hacer preguntas sobre ellas. Puede crear resúmenes, guías y panoramas de audio o video con referencias a las fuentes incorporadas.",
@@ -55,7 +55,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Perplexity",
-      icon: "compass",
+      icon: "perplexity",
       url: "https://www.perplexity.ai/",
       function:
         "Motor de búsqueda asistido por IA que sintetiza páginas web y enlaza las fuentes utilizadas.",
@@ -65,7 +65,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Elicit",
-      icon: "research",
+      icon: "elicit",
       url: "https://elicit.com/",
       function:
         "Busca y organiza literatura científica, resume artículos y permite extraer información de estudios.",
@@ -77,7 +77,7 @@ export const platforms: Platform[][] = [
   [
     {
       name: "Canva",
-      icon: "canvas",
+      icon: "canva",
       url: "https://www.canva.com/",
       function: "Plataforma de diseño con funciones de IA que dependen del plan.",
       use: "Elaborar presentaciones, infografías, fichas, carteleras y recursos visuales o interactivos.",
@@ -86,7 +86,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Adobe Firefly",
-      icon: "wand",
+      icon: "firefly",
       url: "https://firefly.adobe.com/",
       function:
         "Herramientas generativas de Adobe para crear o editar imágenes y otros recursos visuales y audiovisuales.",
@@ -98,7 +98,7 @@ export const platforms: Platform[][] = [
   [
     {
       name: "Khan Academy / Khanmigo",
-      icon: "graduation",
+      icon: "khanAcademy",
       url: "https://www.khanacademy.org/khanmigo",
       function:
         "Khan Academy ofrece recursos de aprendizaje; Khanmigo es su asistente de IA para tutoría y planificación.",
@@ -108,7 +108,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Quizlet",
-      icon: "flashcards",
+      icon: "quizlet",
       url: "https://quizlet.com/",
       function:
         "Plataforma de estudio con tarjetas, pruebas y herramientas de IA para generar guías, resúmenes y ejercicios.",
@@ -118,7 +118,7 @@ export const platforms: Platform[][] = [
     },
     {
       name: "Duolingo",
-      icon: "globe",
+      icon: "duolingo",
       url: "https://www.duolingo.com/",
       function:
         "Plataforma de idiomas con práctica, retroalimentación y funciones conversacionales basadas en IA.",
