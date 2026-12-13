@@ -430,9 +430,16 @@
   gap: 8px;
   margin-bottom: 3px;
 }
-.guide-tool img {
-  object-fit: contain;
+.guide-tool-icon {
+  display: grid;
+  place-items: center;
   flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--accent) 29%, white);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 13%, white);
+  color: color-mix(in srgb, var(--accent) 38%, var(--ink));
 }
 .guide-tool h5 {
   font: 800 17px/1.18 var(--display);

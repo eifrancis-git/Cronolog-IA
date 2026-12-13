@@ -12,6 +12,7 @@ import {
 } from "./learningContent";
 import { platforms } from "./learningTools";
 import { SparkArt } from "./Illustrations";
+import PlatformIcon from "./PlatformIcon";
 import bibliography from "./bibliography.json";
 import "./learningGuide.css";
 
@@ -227,13 +228,7 @@ function ToolCatalog({ group }: { group: number }) {
       {platforms[group].map((tool) => (
         <article className="guide-tool" key={tool.name}>
           <header>
-            <img
-              src={`${import.meta.env.BASE_URL}platforms/${tool.icon}`}
-              width="28"
-              height="28"
-              loading="lazy"
-              alt={`Símbolo oficial de ${tool.name.split(" · ")[0]}`}
-            />
+            <PlatformIcon name={tool.icon} />
             <h5>{tool.name}</h5>
           </header>
           <details>
