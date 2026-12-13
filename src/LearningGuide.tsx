@@ -5,11 +5,13 @@ import {
   glossary,
   lessons,
   promptParts,
+  quizQuestions,
   resources,
   steps,
   type LessonTopic,
 } from "./learningContent";
 import { platforms } from "./learningTools";
+import { SparkArt } from "./Illustrations";
 import bibliography from "./bibliography.json";
 import "./learningGuide.css";
 
@@ -25,6 +27,8 @@ const symbols = {
   external: <path d="M6 18 18 6M8 6h10v10" />,
   plus: <path d="M5 12h14m-7-7v14" />,
   check: <path d="m5 12 4 4L19 6" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
+  retry: <path d="M4 10a8 8 0 1 1 2 8m-2-8V4m0 6h6" />,
   search: (
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />
@@ -60,11 +64,10 @@ function StepExplorer() {
           <button
             type="button"
             key={title}
-            aria-label={`Paso ${index + 1}: ${title}`}
             aria-pressed={index === active}
             onClick={() => setActive(index)}
           >
-            {String(index + 1).padStart(2, "0")}
+            {title}
           </button>
         ))}
       </div>
@@ -233,14 +236,14 @@ function ToolCatalog({ group }: { group: number }) {
             />
             <h5>{tool.name}</h5>
           </header>
-          <p>{tool.function}</p>
-          <p>
-            <strong>En el aula:</strong> {tool.use}
-          </p>
           <details>
             <summary>
-              Disponibilidad y precauciones <Glyph name="plus" size={15} />
+              Uso y precauciones <Glyph name="plus" size={15} />
             </summary>
+            <p>{tool.function}</p>
+            <p>
+              <strong>En el aula:</strong> {tool.use}
+            </p>
             <p>{tool.caution}</p>
           </details>
           <a href={tool.url} className="guide-text-link">
@@ -265,12 +268,6 @@ function Feature({ feature }: { feature: string }) {
         Ir a la línea de tiempo <Glyph name="right" />
       </a>
     );
-  if (feature === "reflection")
-    return (
-      <a className="guide-text-link" href="#reflexion">
-        Leer la reflexión final <Glyph name="right" />
-      </a>
-    );
   if (feature === "region")
     return (
       <div className="guide-pair">
@@ -283,25 +280,6 @@ function Feature({ feature }: { feature: string }) {
           <p>contaba con una estrategia institucional formal.</p>
         </div>
       </div>
-    );
-  if (feature === "bibliography")
-    return (
-      <ol className="guide-bibliography">
-        {bibliography.map(({ citation, url }) => (
-          <li key={citation}>
-            {citation}
-            {url && (
-              <>
-                {" "}
-                <a href={url} aria-label={`Consultar fuente: ${citation}`}>
-                  <Glyph name="external" size={15} />
-                  <span>Consultar fuente</span>
-                </a>
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
     );
   if (feature.startsWith("tools-")) return <ToolCatalog group={Number(feature.at(-1))} />;
   if (feature.startsWith("resources-"))
@@ -323,19 +301,16 @@ function Feature({ feature }: { feature: string }) {
 
 function Topic({
   topic,
-  number,
   group,
   initiallyOpen,
 }: {
   topic: LessonTopic;
-  number: string;
   group: string;
   initiallyOpen: boolean;
 }) {
   return (
     <details className="guide-topic" name={group} open={initiallyOpen}>
       <summary>
-        <span className="guide-topic-number">{number}</span>
         <span>{topic.title}</span>
         <span className="guide-topic-plus">
           <Glyph name="plus" size={16} />
@@ -343,7 +318,6 @@ function Topic({
       </summary>
       <div className="guide-topic-body">
         {topic.intro && <p>{topic.intro}</p>}
-        {topic.feature && <Feature feature={topic.feature} />}
         {topic.points && (
           <dl className="guide-definitions">
             {topic.points.map(([label, text]) => (
@@ -354,6 +328,7 @@ function Topic({
             ))}
           </dl>
         )}
+        {topic.feature && <Feature feature={topic.feature} />}
         {topic.note && (
           <aside className="guide-inset amber">
             <strong>{topic.note[0]}</strong>
@@ -365,31 +340,157 @@ function Topic({
   );
 }
 
-function KnowledgeCheck({ check }: { check: NonNullable<(typeof lessons)[number]["check"]> }) {
-  const [answer, setAnswer] = useState<number | null>(null);
+function MiniQuiz() {
+  const [answers, setAnswers] = useState<Partial<Record<number, number>>>({});
+  const heading = useRef<HTMLHeadingElement>(null);
+  const answered = Object.keys(answers).length;
+  const score = quizQuestions.filter(({ correct }, index) => answers[index] === correct).length;
+
   return (
-    <div className="guide-quiz">
-      <p className="guide-small">COMPRUEBA LO APRENDIDO</p>
-      <h4>{check.question}</h4>
-      <div className="guide-choice-row" role="group" aria-label={check.question}>
-        {check.options.map((option, index) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={answer === index}
-            onClick={() => setAnswer(index)}
-          >
-            {option}
-          </button>
-        ))}
+    <section id="mini-quiz" className="card quiz-card" aria-labelledby="quiz-title" tabIndex={-1}>
+      <span className="card-badge" aria-hidden="true">
+        <Glyph name="check" size={16} /> Autoevaluación
+      </span>
+      <h2 id="quiz-title" ref={heading} tabIndex={-1}>
+        Mini Quiz
+      </h2>
+      <p>Elige una respuesta por pregunta. Verás el resultado al instante.</p>
+      <div className="quiz-grid">
+        {quizQuestions.map(({ question, options, correct, explanation }, index) => {
+          const answer = answers[index];
+          const locked = answer !== undefined;
+          return (
+            <div
+              className="quiz-question"
+              key={question}
+              role="group"
+              aria-labelledby={`quiz-question-${index}`}
+            >
+              <h3 id={`quiz-question-${index}`}>{question}</h3>
+              <div className="quiz-options">
+                {options.map((option, choice) => {
+                  const outcome =
+                    locked && choice === correct
+                      ? "correct"
+                      : locked && answer === choice
+                        ? "incorrect"
+                        : undefined;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={answer === choice}
+                      aria-disabled={locked || undefined}
+                      data-outcome={outcome}
+                      onClick={() =>
+                        setAnswers((current) =>
+                          current[index] === undefined ? { ...current, [index]: choice } : current,
+                        )
+                      }
+                    >
+                      {option}
+                      {outcome && (
+                        <Glyph name={outcome === "correct" ? "check" : "close"} size={17} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <div role="status">
+                {locked && (
+                  <p className={`quiz-feedback ${answer === correct ? "correct" : "incorrect"}`}>
+                    <strong>{answer === correct ? "¡Correcto!" : "Incorrecto."}</strong>{" "}
+                    {explanation}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
-      {answer !== null && (
-        <p className={`guide-feedback ${answer === check.correct ? "correct" : ""}`} role="status">
-          <strong>{answer === check.correct ? "¡Correcto!" : "No exactamente."}</strong>{" "}
-          {check.explanation}
+      <div className="guide-controls quiz-controls">
+        <p>
+          {answered === quizQuestions.length
+            ? `${score} de ${quizQuestions.length} respuestas correctas.`
+            : `${answered} de ${quizQuestions.length} preguntas respondidas.`}
         </p>
-      )}
-    </div>
+        <button
+          type="button"
+          disabled={answered === 0}
+          onClick={() => {
+            setAnswers({});
+            heading.current?.focus();
+          }}
+        >
+          <Glyph name="retry" size={16} /> Volver a intentarlo
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function FurtherReading() {
+  return (
+    <section
+      id="reflexion"
+      className="card reflection-card further-reading"
+      aria-labelledby="reading-title"
+      tabIndex={-1}
+    >
+      <div className="further-heading">
+        <div>
+          <span className="further-kicker">PARA CONSULTAR MÁS</span>
+          <h2 id="reading-title">Síntesis y fuentes</h2>
+        </div>
+        <SparkArt />
+      </div>
+      <div className="further-topics">
+        <details className="guide-topic">
+          <summary>
+            <span>El criterio sigue siendo humano</span>
+            <span className="guide-topic-plus">
+              <Glyph name="plus" size={16} />
+            </span>
+          </summary>
+          <div className="guide-topic-body">
+            <p>
+              La IA amplía las posibilidades de enseñar, aprender, investigar y crear, pero no
+              garantiza una educación de calidad.
+            </p>
+            <ul className="guide-key-points">
+              <li>Parte de un objetivo de aprendizaje y protege los derechos y la diversidad.</li>
+              <li>
+                Conserva la participación del estudiante, el criterio docente y la responsabilidad
+                humana.
+              </li>
+              <li>Decide qué debe verificar una persona y cuándo conviene trabajar sin IA.</li>
+            </ul>
+          </div>
+        </details>
+        <details className="guide-topic">
+          <summary>
+            <span>Referencias bibliográficas</span>
+            <span className="guide-topic-plus">
+              <Glyph name="plus" size={16} />
+            </span>
+          </summary>
+          <div className="guide-topic-body">
+            <ul className="guide-bibliography">
+              {bibliography.map(({ citation, url }) => (
+                <li key={citation}>
+                  {citation}{" "}
+                  {url && (
+                    <a href={url} aria-label={`Consultar fuente: ${citation}`}>
+                      <Glyph name="external" size={15} /> Consultar fuente
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
   );
 }
 
@@ -407,140 +508,141 @@ export default function LearningGuide() {
   }
 
   return (
-    <section className="learning-guide" aria-labelledby="guide-title">
-      <div className="board-label" aria-hidden="true">
-        <span>
-          <Glyph name="book" size={15} /> GUÍA EN PROFUNDIDAD
-        </span>
-        <span className="board-line" />
-        <span>01 — 10</span>
-      </div>
-      <header className="guide-heading">
-        <div>
-          <h2 id="guide-title">Ruta de aprendizaje</h2>
-          <p>
-            Explora los diez capítulos del documento a tu ritmo. Abre los temas, prueba las
-            actividades y vuelve a las fuentes cuando lo necesites.
-          </p>
+    <>
+      <section className="learning-guide" aria-labelledby="guide-title">
+        <div className="board-label" aria-hidden="true">
+          <span>
+            <Glyph name="book" size={15} /> GUÍA EN PROFUNDIDAD
+          </span>
+          <span className="board-line" />
         </div>
-        <div className="guide-meter">
-          <span id="guide-progress">
-            Capítulos revisados{" "}
-            <strong>
-              {reviewed.length} / {lessons.length}
-            </strong>
-          </span>
-          <progress value={reviewed.length} max={lessons.length} aria-labelledby="guide-progress" />
-        </div>
-      </header>
-      <div className="guide-layout">
-        <nav className="guide-index" aria-label="Capítulos de la ruta de aprendizaje">
-          <p>ÍNDICE DE CAPÍTULOS</p>
-          <ol>
-            {lessons.map(({ label }, index) => (
-              <li key={label}>
-                <button
-                  type="button"
-                  aria-current={index === active ? "step" : undefined}
-                  aria-controls="guide-content"
-                  onClick={() => setActive(index)}
-                >
-                  <span className={`guide-index-digit ${formats[index % formats.length]}`}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    {label}
-                    {reviewed.includes(index) && <span className="sr-only">, revisado</span>}
-                  </span>
-                  {reviewed.includes(index) ? (
-                    <Glyph name="check" size={16} />
-                  ) : index === active ? (
-                    <Glyph name="right" size={16} />
-                  ) : null}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <label className="guide-compact-index">
-          <span>Elegir capítulo</span>
-          <select value={active} onChange={(event) => setActive(Number(event.currentTarget.value))}>
-            {lessons.map(({ label }, index) => (
-              <option key={label} value={index}>
-                {String(index + 1).padStart(2, "0")} · {label}
-                {reviewed.includes(index) ? " (revisado)" : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-        <article
-          id="guide-content"
-          className={`card guide-card ${formats[active % formats.length]}`}
-          aria-labelledby="guide-lesson-title"
-        >
-          <span className="card-badge">
-            <Glyph name="book" size={16} /> Capítulo {String(active + 1).padStart(2, "0")}
-          </span>
-          <span className="card-index" aria-hidden="true">
-            /{String(lessons.length).padStart(2, "0")}
-          </span>
-          <h3 id="guide-lesson-title" tabIndex={-1} ref={headingRef}>
-            {lesson.title}
-          </h3>
-          <p className="guide-lead">{lesson.lead}</p>
-          <div className="guide-topics" key={active}>
-            {lesson.topics.map((topic, index) => (
-              <Topic
-                key={topic.title}
-                topic={topic}
-                number={
-                  active === 1 || active === 9 ? String(active + 1) : `${active + 1}.${index + 1}`
-                }
-                group={`lesson-${active}`}
-                initiallyOpen={index === 0}
-              />
-            ))}
-            {lesson.check && <KnowledgeCheck check={lesson.check} />}
-            <p className="guide-source">
-              <strong>Fuentes:</strong> {lesson.source}
-            </p>
+        <header className="guide-heading">
+          <div>
+            <h2 id="guide-title">Ruta de aprendizaje</h2>
+            <p>Explora los temas a tu ritmo y pon a prueba lo aprendido al final.</p>
           </div>
-          <div className="guide-controls">
-            <button
-              type="button"
-              className="guide-done"
-              aria-pressed={isReviewed}
-              onClick={() =>
-                setReviewed((items) =>
-                  isReviewed ? items.filter((index) => index !== active) : [...items, active],
-                )
-              }
+          <div className="guide-meter">
+            <span id="guide-progress">
+              Capítulos revisados{" "}
+              <strong>
+                {reviewed.length} / {lessons.length}
+              </strong>
+            </span>
+            <progress
+              value={reviewed.length}
+              max={lessons.length}
+              aria-labelledby="guide-progress"
+            />
+          </div>
+        </header>
+        <div className="guide-layout">
+          <nav className="guide-index" aria-label="Capítulos de la ruta de aprendizaje">
+            <p>ÍNDICE DE CAPÍTULOS</p>
+            <ul>
+              {lessons.map(({ label }, index) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    aria-current={index === active ? "step" : undefined}
+                    aria-controls="guide-content"
+                    onClick={() => setActive(index)}
+                  >
+                    <span
+                      className={`guide-index-dot ${formats[index % formats.length]}`}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {label}
+                      {reviewed.includes(index) && <span className="sr-only">, revisado</span>}
+                    </span>
+                    {reviewed.includes(index) ? (
+                      <Glyph name="check" size={16} />
+                    ) : index === active ? (
+                      <Glyph name="right" size={16} />
+                    ) : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <label className="guide-compact-index">
+            <span>Elegir capítulo</span>
+            <select
+              value={active}
+              onChange={(event) => setActive(Number(event.currentTarget.value))}
             >
-              <Glyph name="check" size={17} />{" "}
-              {isReviewed ? "Capítulo revisado" : "Marcar como revisado"}
-            </button>
-            <div className="guide-pagination">
+              {lessons.map(({ label }, index) => (
+                <option key={label} value={index}>
+                  {label}
+                  {reviewed.includes(index) ? " (revisado)" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <article
+            id="guide-content"
+            className={`card guide-card ${formats[active % formats.length]}`}
+            aria-labelledby="guide-lesson-title"
+          >
+            <span className="card-badge">
+              <Glyph name="book" size={16} /> Capítulo
+            </span>
+            <h3 id="guide-lesson-title" tabIndex={-1} ref={headingRef}>
+              {lesson.title}
+            </h3>
+            <p className="guide-lead">{lesson.lead}</p>
+            <div className="guide-topics" key={active}>
+              {lesson.topics.map((topic, index) => (
+                <Topic
+                  key={topic.title}
+                  topic={topic}
+                  group={`lesson-${active}`}
+                  initiallyOpen={index === 0}
+                />
+              ))}
+              <p className="guide-source">
+                <strong>Fuentes:</strong> {lesson.source}
+              </p>
+            </div>
+            <div className="guide-controls">
               <button
                 type="button"
-                aria-label="Capítulo anterior"
-                disabled={active === 0}
-                onClick={() => moveTo(active - 1)}
+                className="guide-done"
+                aria-pressed={isReviewed}
+                onClick={() =>
+                  setReviewed((items) =>
+                    isReviewed ? items.filter((index) => index !== active) : [...items, active],
+                  )
+                }
               >
-                <Glyph name="left" size={17} />
+                <Glyph name="check" size={17} />{" "}
+                {isReviewed ? "Capítulo revisado" : "Marcar como revisado"}
               </button>
-              {active < lessons.length - 1 ? (
-                <button type="button" onClick={() => moveTo(active + 1)}>
-                  Siguiente <Glyph name="right" size={17} />
+              <div className="guide-pagination">
+                <button
+                  type="button"
+                  aria-label="Capítulo anterior"
+                  disabled={active === 0}
+                  onClick={() => moveTo(active - 1)}
+                >
+                  <Glyph name="left" size={17} />
                 </button>
-              ) : (
-                <a href="#reflexion">
-                  Reflexión final <Glyph name="right" size={17} />
-                </a>
-              )}
+                {active < lessons.length - 1 ? (
+                  <button type="button" onClick={() => moveTo(active + 1)}>
+                    Siguiente <Glyph name="right" size={17} />
+                  </button>
+                ) : (
+                  <a href="#mini-quiz">
+                    Ir al Mini Quiz <Glyph name="right" size={17} />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </article>
-      </div>
-    </section>
+          </article>
+        </div>
+      </section>
+      <MiniQuiz />
+      <FurtherReading />
+    </>
   );
 }

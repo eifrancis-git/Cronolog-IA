@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
-import { BrainArt, GlobeArt, RobotArt, SparkArt, TrendArt } from "./Illustrations";
+import { BrainArt, GlobeArt, RobotArt, TrendArt } from "./Illustrations";
 
 const LearningGuide = lazy(() => import("./LearningGuide"));
 
@@ -12,9 +12,6 @@ const icons = {
     </>
   ),
   arrowDown: <path d="M12 4v15m-6-6 6 6 6-6" />,
-  arrowUp: <path d="M12 20V5m-6 6 6-6 6 6" />,
-  arrowRight: <path d="M4 12h15m-6-6 6 6-6 6" />,
-  external: <path d="M6 18 18 6M8 6h10v10" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   brain: (
@@ -44,9 +41,6 @@ const icons = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
-  check: <path d="m5 12 4 4L19 6" />,
-  plus: <path d="M5 12h14m-7-7v14" />,
-  chevron: <path d="m6 9 6 6 6-6" />,
   book: (
     <>
       <path d="M12 6v14m0-14C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1Z" />
@@ -176,9 +170,9 @@ const milestones = [
   },
   {
     year: "2023",
-    name: "Orientaciones de UNESCO",
-    text: "UNESCO publica orientaciones sobre IA generativa en educación e investigación, con énfasis en derechos, privacidad, agencia humana y validación pedagógica.",
-    source: "Miao y Holmes, 2023",
+    name: "Anthropic presentó Claude",
+    text: "Anthropic presenta Claude, un asistente conversacional capaz de resumir textos, responder preguntas y ayudar con la redacción.",
+    source: "Anthropic, 2023",
   },
   {
     year: "2024",
@@ -195,61 +189,25 @@ const eras = [
 ];
 const milestoneColors = ["var(--lilac)", "var(--lime)", "var(--orange)", "var(--cyan)"];
 
-const applications = [
-  {
-    title: "Estudio y práctica",
-    icon: "book",
-    color: "cyan",
-    text: "Explorar conceptos, practicar idiomas y generar preguntas de repaso. Conviene contrastar las respuestas con materiales de clase y fuentes confiables.",
-  },
-  {
-    title: "Apoyo docente",
-    icon: "pencil",
-    color: "lilac",
-    text: "Preparar borradores de clases, materiales y rúbricas, o adaptar lecturas a distintos niveles. El docente revisa los recursos y conserva la responsabilidad de evaluar.",
-  },
-  {
-    title: "Investigación",
-    icon: "search",
-    color: "orange",
-    text: "Explorar temas, localizar documentos y comparar ideas. Los resúmenes y las citas deben comprobarse con las fuentes originales.",
-  },
-  {
-    title: "Accesibilidad",
-    icon: "captions",
-    color: "lime",
-    text: "Apoyar la transcripción, el subtitulado, la traducción y la reformulación. La utilidad depende de cómo responda la herramienta a las necesidades concretas de cada persona.",
-  },
-] as const;
-
 function Card({
   id,
   className,
-  number,
   title,
   icon,
   children,
 }: {
-  id?: string;
+  id: string;
   className: string;
-  number: string;
   title: string;
   icon: keyof typeof icons;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      tabIndex={id ? -1 : undefined}
-      className={`card ${className}`}
-      aria-labelledby={`heading-${number}`}
-    >
-      <div className="card-badge">
-        <Icon name={icon} size={16} /> {title}
+    <section id={id} tabIndex={-1} className={`card ${className}`} aria-labelledby={`${id}-title`}>
+      <div className="card-badge map-card-badge" aria-hidden="true">
+        <Icon name={icon} size={18} />
       </div>
-      <span className="card-index" aria-hidden="true">
-        /{number}
-      </span>
+      <h2 id={`${id}-title`}>{title}</h2>
       {children}
     </section>
   );
@@ -264,29 +222,23 @@ function Timeline() {
   const detail = milestones[active];
 
   return (
-    <Card id="evolucion" className="timeline-card" number="03" title="Línea de tiempo" icon="clock">
-      <div className="timeline-heading">
-        <div>
-          <h2 id="heading-03">La historia de la IA</h2>
-          <p>Explora los hitos que marcaron su evolución.</p>
-        </div>
-        <div className="era-switch" role="group" aria-label="Períodos de la línea de tiempo">
-          {eras.map((period, index) => (
-            <button
-              key={period.label}
-              type="button"
-              aria-pressed={era === index}
-              onClick={() => {
-                if (index === era) return;
-                setEra(index);
-                setSelected(period.start);
-                setPreview(null);
-              }}
-            >
-              {period.label}
-            </button>
-          ))}
-        </div>
+    <Card id="evolucion" className="timeline-card" title="La historia de la IA" icon="clock">
+      <div className="era-switch" role="group" aria-label="Períodos de la línea de tiempo">
+        {eras.map((period, index) => (
+          <button
+            key={period.label}
+            type="button"
+            aria-pressed={era === index}
+            onClick={() => {
+              if (index === era) return;
+              setEra(index);
+              setSelected(period.start);
+              setPreview(null);
+            }}
+          >
+            {period.label}
+          </button>
+        ))}
       </div>
       <ol
         className="timeline-track"
@@ -351,42 +303,6 @@ function Timeline() {
   );
 }
 
-function Applications() {
-  const [selected, setSelected] = useState(0);
-  return (
-    <Card
-      id="aplicaciones"
-      className="applications-card"
-      number="04"
-      title="Aplicaciones"
-      icon="grid"
-    >
-      <h2 id="heading-04">La IA en la educación</h2>
-      <p>Formas de apoyar el aprendizaje y la enseñanza.</p>
-      <div className="application-grid" role="group" aria-label="Ámbitos de aplicación">
-        {applications.map((application, index) => (
-          <button
-            key={application.title}
-            type="button"
-            className={`application ${application.color}`}
-            aria-pressed={selected === index}
-            aria-controls="application-detail"
-            onClick={() => setSelected(index)}
-          >
-            <span className="application-icon">
-              <Icon name={application.icon} size={28} />
-            </span>
-            <span>{application.title}</span>
-          </button>
-        ))}
-      </div>
-      <p className="application-detail" id="application-detail" aria-live="polite">
-        {applications[selected].text}
-      </p>
-    </Card>
-  );
-}
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -436,7 +352,7 @@ export default function App() {
               Ruta de aprendizaje
             </a>
             <a className="mobile-reflection" href="#reflexion" onClick={() => setMenuOpen(false)}>
-              Reflexión final
+              Síntesis y fuentes
             </a>
           </nav>
           <a className="header-link" href="#ruta">
@@ -480,7 +396,7 @@ export default function App() {
           <div className="hero-visual">
             <BrainArt />
             <div className="figure-label" aria-hidden="true">
-              <span /> FIG. 01 <b>//</b> CEREBRO + CIRCUITOS
+              <span /> FIG. <b>//</b> CEREBRO + CIRCUITOS
             </div>
           </div>
         </section>
@@ -490,107 +406,57 @@ export default function App() {
             <Icon name="grid" size={14} /> MAPA DE CONTENIDOS
           </span>
           <span className="board-line" />
-          <span>01 — 05</span>
         </div>
 
         <div className="bento">
           <Card
             id="definicion"
-            className="definition-card"
-            number="01"
-            title="Definición"
+            className="definition-card map-card"
+            title="¿Qué es la IA?"
             icon="brain"
           >
-            <div className="definition-layout">
-              <div>
-                <h2 id="heading-01">¿Qué es la IA?</h2>
-                <p>
-                  La <strong>inteligencia artificial</strong> es un campo de la informática que
-                  desarrolla sistemas capaces de realizar tareas que suelen requerir capacidades
-                  humanas.
-                </p>
-                <ul className="capability-chips" aria-label="Ejemplos de capacidades">
-                  <li>Reconocer patrones</li>
-                  <li>Predecir</li>
-                  <li>Generar contenido</li>
-                </ul>
-              </div>
-              <RobotArt />
-            </div>
-            <details className="card-disclosure">
-              <summary>
-                <Icon name="plus" size={16} /> Ver fundamentos
-              </summary>
-              <div className="disclosure-body">
-                <p>
-                  <strong>Datos, algoritmos y modelos.</strong> Los datos son los ejemplos o
-                  registros que utiliza el sistema. Un algoritmo ordena los pasos para resolver una
-                  tarea. Un modelo es una estructura que produce resultados a partir de reglas o
-                  parámetros.
-                </p>
-                <p>
-                  <strong>Entrenamiento e inferencia.</strong> En el aprendizaje automático, el
-                  entrenamiento ajusta el modelo con datos. En la inferencia, el modelo ya entrenado
-                  produce una salida ante una entrada nueva. El aprendizaje profundo usa redes
-                  neuronales con varias capas.
-                </p>
-                <p>
-                  <strong>Reglas, predicción y generación.</strong> Los sistemas de reglas ejecutan
-                  instrucciones definidas por especialistas. Los predictivos estiman una clase,
-                  probabilidad o valor. Los generativos producen contenido nuevo; algunos, como los
-                  grandes modelos de lenguaje, generan texto.
-                </p>
-                <p>
-                  <strong>Una distinción importante:</strong> una respuesta convincente no implica
-                  conciencia ni comprensión humana. No toda IA aprende al usarla ni toma decisiones
-                  por sí sola.
-                </p>
-                <cite>OCDE, 2024; Russell y Norvig, 2020; Goodfellow et al., 2016</cite>
-              </div>
-            </details>
+            <RobotArt />
           </Card>
 
-          <Card className="highlight-card" number="02" title="Dato clave" icon="bolt">
-            <div className="highlight-copy">
-              <h2 id="heading-02">La IA no empezó con ChatGPT.</h2>
-              <p>
-                Su historia reúne décadas de aportes, con avances, grandes expectativas y períodos
-                de menor inversión.
-              </p>
-            </div>
+          <Card
+            id="dato-clave"
+            className="highlight-card map-card"
+            title="La IA no empezó con ChatGPT."
+            icon="bolt"
+          >
             <TrendArt />
           </Card>
 
           <Timeline />
-          <Applications />
+          <Card
+            id="aplicaciones"
+            className="applications-card map-card"
+            title="La IA en la educación"
+            icon="grid"
+          >
+            <div className="application-grid" aria-hidden="true">
+              <span className="application-icon">
+                <Icon name="book" size={24} />
+              </span>
+              <span className="application-icon lilac">
+                <Icon name="pencil" size={24} />
+              </span>
+              <span className="application-icon orange">
+                <Icon name="search" size={24} />
+              </span>
+              <span className="application-icon lime">
+                <Icon name="captions" size={24} />
+              </span>
+            </div>
+          </Card>
 
           <Card
             id="importancia"
-            className="importance-card"
-            number="05"
-            title="Importancia"
+            className="importance-card map-card"
+            title="Un apoyo, no un sustituto"
             icon="shield"
           >
-            <div className="importance-heading">
-              <h2 id="heading-05">Un apoyo, no un sustituto</h2>
-              <GlobeArt />
-            </div>
-            <p>
-              Su valor depende de cómo se integra a los objetivos educativos y de la orientación
-              humana.
-            </p>
-            <ul className="check-list">
-              <li>
-                <Icon name="check" size={16} /> Verificar resultados y fuentes.
-              </li>
-              <li>
-                <Icon name="check" size={16} /> Proteger los datos y favorecer la inclusión.
-              </li>
-              <li>
-                <Icon name="check" size={16} /> Mantener el criterio docente y la participación del
-                estudiante.
-              </li>
-            </ul>
+            <GlobeArt />
           </Card>
         </div>
 
@@ -605,56 +471,11 @@ export default function App() {
             <LearningGuide />
           </Suspense>
         </div>
-
-        <div className="bento">
-          <Card
-            id="reflexion"
-            className="reflection-card"
-            number="06"
-            title="Reflexión final"
-            icon="sparkle"
-          >
-            <div>
-              <h2 id="heading-06">El criterio sigue siendo humano.</h2>
-              <p>
-                La inteligencia artificial puede ampliar los recursos para enseñar, aprender,
-                investigar y crear, pero no garantiza por sí sola una educación de calidad. El reto
-                es comprender sus límites y decidir cuándo su uso aporta valor al aprendizaje.
-              </p>
-            </div>
-            <SparkArt />
-          </Card>
-        </div>
       </main>
 
       <footer className="site-footer shell">
-        <details className="footer-resources">
-          <summary>
-            <Icon name="book" size={18} /> Recursos para seguir aprendiendo{" "}
-            <Icon name="chevron" size={16} />
-          </summary>
-          <ul>
-            <li>
-              <a href="https://www.unesco.org/es/artificial-intelligence/resources">
-                UNESCO · Recursos sobre IA <Icon name="external" size={14} />
-              </a>
-            </li>
-            <li>
-              <a href="https://oecd.ai/">
-                OCDE · Políticas y estudios de IA <Icon name="external" size={14} />
-              </a>
-            </li>
-            <li>
-              <a href="https://www.elementsofai.com/es">
-                Elementos de IA · Universidad de Helsinki y MinnaLearn{" "}
-                <Icon name="external" size={14} />
-              </a>
-            </li>
-          </ul>
-        </details>
-        <a className="back-top" href="#inicio">
-          Volver arriba <Icon name="arrowUp" size={16} />
-        </a>
+        2026 © Inteligencia artificial y su evolución por: Eifrancis Sanz, Josinel Rojas, Daniela
+        Rincones, María Palacios y Sara Nova en Informática y Educación
       </footer>
     </div>
   );
