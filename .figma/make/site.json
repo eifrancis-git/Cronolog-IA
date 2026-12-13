@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explora la definición, evolución, aplicaciones e importancia de la inteligencia artificial mediante una experiencia educativa interactiva y adaptable a cualquier dispositivo.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
