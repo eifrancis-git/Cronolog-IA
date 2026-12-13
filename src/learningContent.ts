@@ -4,6 +4,7 @@ export type LessonTopic = {
   title: string;
   intro?: string;
   points?: KeyPoint[];
+  example?: KeyPoint;
   note?: KeyPoint;
   feature?: string;
 };
@@ -20,71 +21,113 @@ export const lessons: Lesson[] = [
   {
     label: "Qué es la IA",
     title: "¿Qué es la inteligencia artificial?",
-    lead: "Qué puede hacer un sistema de IA y cómo obtiene sus resultados.",
+    lead: "Un filtro de correo y un recomendador de ejercicios hacen cosas distintas. ¿Qué tienen en común?",
     source: "OCDE, 2024; Russell y Norvig, 2020; Goodfellow et al., 2016; Miao y Holmes, 2023.",
     topics: [
       {
         title: "Definición",
+        intro:
+          "La inteligencia artificial es un campo de la informática que desarrolla sistemas para resolver tareas que suelen requerir capacidades humanas, como reconocer patrones, interpretar el lenguaje o buscar soluciones.",
         points: [
           [
-            "Campo de la informática",
-            "Desarrolla sistemas que reconocen patrones, predicen o generan contenido.",
+            "Simular una capacidad",
+            "Un sistema puede reproducir parte de lo que hacemos al razonar: clasificar información o evaluar opciones. Lo hace mediante operaciones computacionales, no pensando como una persona.",
           ],
           [
-            "De la entrada al resultado",
-            "Según la OCDE, estos sistemas infieren resultados a partir de entradas y objetivos. Sus salidas pueden afectar entornos físicos o virtuales.",
+            "Aprender de datos o seguir reglas",
+            "Algunos sistemas ajustan sus modelos al encontrar relaciones entre ejemplos. Otros aplican reglas definidas por especialistas y pueden funcionar sin aprender de los datos.",
           ],
           [
-            "No es una sola herramienta",
-            "Sus capacidades dependen del diseño, los datos, el contexto y la supervisión.",
+            "Inferir un resultado",
+            "Según la OCDE, a partir de entradas y objetivos explícitos o implícitos, el sistema infiere cómo producir predicciones, recomendaciones, contenido o decisiones que pueden influir en entornos físicos o virtuales.",
+          ],
+          [
+            "Una tarea, unas condiciones",
+            "Lo que puede hacer cada sistema depende de su diseño, sus datos, el contexto en que se usa y la supervisión que recibe.",
           ],
         ],
+        example: [
+          "El filtro de correo",
+          "Si un filtro se entrenó para reconocer mensajes no deseados, puede clasificar un correo nuevo a partir de patrones. No necesita comprender el mensaje como lo haría quien lo recibe.",
+        ],
         note: [
-          "Una respuesta no es conciencia",
-          "Una salida convincente no prueba comprensión, experiencia ni criterio propio.",
+          "Simular no es pensar",
+          "Una respuesta convincente no demuestra conciencia, experiencia humana, comprensión del contexto social ni criterio moral.",
         ],
       },
       {
         title: "Características y capacidades frecuentes",
+        intro:
+          "Para entender una herramienta, fíjate en lo que recibe y en el resultado que entrega.",
         points: [
-          ["Análisis de datos", "Procesa números, textos, imágenes o sonidos."],
-          ["Reconocimiento de patrones", "Identifica semejanzas, regularidades o anomalías."],
           [
-            "Predicción y clasificación",
-            "Estima resultados o asigna categorías, como «correo no deseado».",
+            "Analizar datos",
+            "Puede procesar textos, números, imágenes o sonidos, según cómo esté diseñada.",
           ],
-          ["Procesamiento del lenguaje", "Analiza o genera lenguaje oral y escrito."],
-          ["Recomendación", "Sugiere recursos o acciones según datos y criterios."],
-          ["Generación", "Produce texto, imágenes, audio, video o código."],
-          ["Adaptación", "Algunos sistemas se ajustan al entrenarse; otros siguen reglas fijas."],
+          [
+            "Reconocer patrones",
+            "Busca rasgos que se repiten, semejanzas o casos fuera de lo habitual.",
+          ],
+          [
+            "Predecir y clasificar",
+            "Estima qué podría pasar o coloca un elemento en una categoría, como «correo no deseado».",
+          ],
+          [
+            "Procesar lenguaje",
+            "Analiza o produce texto y voz; eso no equivale a comprenderlos como una persona.",
+          ],
+          ["Recomendar", "Sugiere un recurso o una actividad según ciertos datos y criterios."],
+          ["Generar", "Algunos modelos crean textos, imágenes, audio, video o código."],
+          [
+            "Adaptarse",
+            "Algunos modelos se ajustan durante el entrenamiento o responden de otra forma según el contexto; otros siguen reglas fijas.",
+          ],
         ],
         note: [
-          "No todas hacen lo mismo",
-          "Un clasificador no tiene por qué generar contenido ni adaptarse en tiempo real.",
+          "No toda IA hace lo mismo",
+          "Que un sistema clasifique bien no significa que pueda generar contenido, aprender con cada uso o tomar decisiones por sí solo.",
         ],
       },
       {
         title: "Cómo funciona un sistema de IA",
+        intro:
+          "Recorre las etapas con el caso de un sistema que recomienda ejercicios de fracciones.",
         points: [
-          ["Entrenamiento", "Ajusta el modelo con datos."],
-          ["Inferencia", "Usa el modelo ajustado ante una entrada nueva."],
+          [
+            "Entrenamiento: ajustar el modelo",
+            "El sistema busca relaciones en los ejemplos disponibles para mejorar en la tarea prevista.",
+          ],
+          [
+            "Inferencia: aplicar lo aprendido",
+            "Ante una entrada nueva, el modelo ya ajustado produce un resultado. No tiene que volver a entrenarse para responder.",
+          ],
         ],
         feature: "steps",
         note: [
-          "Ejemplo: practicar fracciones",
-          "La IA sugiere ejercicios a partir de errores. El docente identifica la dificultad y decide cómo apoyar.",
+          "Una sugerencia no es un diagnóstico",
+          "Si se repiten ciertos errores, el sistema puede recomendar actividades. El docente revisa el trabajo, conversa con el estudiante y decide qué apoyo conviene.",
         ],
       },
       {
         title: "IA basada en reglas, predictiva y generativa",
+        intro: "Una forma sencilla de distinguirlas es preguntar qué tarea cumple cada una.",
         points: [
-          ["Reglas", "Sigue instrucciones definidas por especialistas."],
-          ["Predictiva", "Estima una clase, una probabilidad o un valor."],
-          ["Generativa", "Crea contenido según patrones aprendidos e instrucciones."],
+          [
+            "Reglas: aplicar instrucciones",
+            "Sigue relaciones fijadas por especialistas. Puede resolver tareas bien delimitadas sin entrenarse con grandes colecciones de datos.",
+          ],
+          [
+            "Predictiva: estimar",
+            "Calcula una categoría, un valor o una probabilidad. Filtrar correo no deseado es un ejemplo de clasificación.",
+          ],
+          [
+            "Generativa: producir contenido",
+            "Crea texto, imágenes u otros materiales a partir de patrones aprendidos e instrucciones.",
+          ],
         ],
         note: [
-          "Pueden combinarse",
-          "Un sistema puede reunir generación, búsqueda y clasificación.",
+          "Las categorías pueden combinarse",
+          "Un mismo sistema puede buscar información, clasificarla y generar una respuesta.",
         ],
       },
     ],
@@ -92,26 +135,41 @@ export const lessons: Lesson[] = [
   {
     label: "Línea de tiempo",
     title: "Línea de tiempo y evolución de la IA",
-    lead: "Desde mediados del siglo XX, la IA ha alternado avances y etapas de menor inversión.",
+    lead: "La IA no empezó con ChatGPT. Recorre su historia preguntándote qué se logró en cada etapa.",
     source:
-      "Russell y Norvig, 2020; McCarthy et al., 1955; Krizhevsky et al., 2012; OpenAI, 2022; Anthropic, 2023.",
+      "Russell y Norvig, 2020; McCarthy et al., 1955; IBM, s. f.; Krizhevsky et al., 2012; OpenAI, 2022; Anthropic, 2023.",
     topics: [
       {
         title: "Explora los hitos",
-        intro: "Selecciona un hito para leer su aporte y consultar la fuente.",
+        intro:
+          "Elige dos hitos en la línea de tiempo. Identifica qué problema abordó cada sistema, qué mostró su resultado y qué no permite concluir.",
         feature: "timeline",
+        example: [
+          "Del tablero a la conversación",
+          "Compara a Deep Blue con un asistente conversacional. Ganar un encuentro de ajedrez demuestra un avance en una tarea concreta; responder preguntas por escrito muestra una capacidad diferente.",
+        ],
+        note: [
+          "No fue un avance continuo",
+          "Hubo períodos de expectativas altas y otros de menor interés e inversión. A esos retrocesos se les conoce como «inviernos de la IA».",
+        ],
       },
       {
         title: "Cómo interpretar la cronología",
+        intro:
+          "Para leer una fecha, distingue entre proponer una idea, impulsar una técnica y hacer accesible una herramienta.",
         points: [
           [
-            "Inviernos de la IA",
-            "Disminuyeron el interés y la inversión cuando no se cumplieron las expectativas.",
+            "Dartmouth: propuesta y encuentro",
+            "La propuesta se escribió en 1955; el encuentro ocurrió en 1956. Las dos fechas se refieren a hechos distintos.",
           ],
-          ["Dartmouth", "La propuesta es de 1955; el encuentro, de 1956."],
-          ["AlexNet", "Impulsó el aprendizaje profundo en 2012; no lo inventó."],
-          ["ChatGPT", "Popularizó el acceso conversacional en 2022; la IA generativa ya existía."],
-          ["Claude", "Anthropic presentó su asistente conversacional en 2023."],
+          [
+            "AlexNet: un avance, no un origen",
+            "Su resultado en reconocimiento de imágenes impulsó el aprendizaje profundo en 2012. La técnica ya existía.",
+          ],
+          [
+            "ChatGPT y Claude: acceso conversacional",
+            "ChatGPT amplió ese acceso en 2022 y Anthropic presentó Claude en 2023. No fueron el punto de partida de la IA generativa.",
+          ],
         ],
       },
     ],
@@ -119,132 +177,238 @@ export const lessons: Lesson[] = [
   {
     label: "Conceptos fundamentales",
     title: "Conceptos fundamentales de la IA",
-    lead: "De los datos y algoritmos a los modelos de lenguaje.",
+    lead: "Distingue los ejemplos que recibe un sistema, los pasos que aplica y lo que obtiene al entrenarse.",
     source:
       "Mitchell, 1997; Goodfellow et al., 2014 y 2016; LeCun et al., 2015; Vaswani et al., 2017; Jurafsky y Martin, 2024; Miao y Holmes, 2023.",
     topics: [
       {
         title: "Algoritmos, datos y modelos",
+        intro:
+          "No son nombres distintos para lo mismo. Piensa en una herramienta que clasifica respuestas escritas.",
         points: [
-          ["Algoritmo", "Conjunto finito de pasos ordenados para resolver una tarea."],
-          ["Datos", "Ejemplos o registros que utiliza un sistema."],
-          ["Modelo", "Estructura que procesa entradas y produce resultados."],
-          ["Parámetros", "Valores internos que se ajustan durante el entrenamiento."],
+          [
+            "Algoritmo: los pasos",
+            "Es una secuencia ordenada y finita de instrucciones. Puede indicar, por ejemplo, cómo ajustar un modelo.",
+          ],
+          [
+            "Datos: los ejemplos",
+            "Son registros que usa o recibe el sistema. En este caso, pueden ser respuestas escritas de distintas maneras.",
+          ],
+          [
+            "Modelo: la estructura que responde",
+            "Es el resultado de un diseño, una configuración o un entrenamiento. Una vez disponible, puede clasificar una respuesta nueva.",
+          ],
+          [
+            "Parámetros: los ajustes internos",
+            "Son valores del modelo que cambian durante el entrenamiento para mejorar en la tarea.",
+          ],
+        ],
+        example: [
+          "Distintas maneras de responder",
+          "Si la herramienta solo vio una forma de escribir la respuesta correcta, podría interpretar peor otra variante válida. Al probarla, incluye distintas formas de expresión.",
         ],
         note: [
-          "Importa a quién representan los datos",
-          "Si faltan variedades lingüísticas en los ejemplos, el sistema puede interpretar peor ciertas respuestas.",
+          "Importa qué representan los datos",
+          "Tener muchos ejemplos no basta si dejan por fuera formas de expresión o contextos que el sistema encontrará al usarse.",
         ],
       },
       {
         title: "Machine Learning: aprendizaje automático",
-        intro: "Aprende patrones de los datos sin programar una regla para cada caso.",
+        intro:
+          "En vez de escribir a mano una regla para cada caso, se usan métodos que permiten identificar patrones y mejorar en una tarea definida.",
         points: [
-          ["Supervisado", "Aprende de ejemplos con una respuesta esperada."],
-          ["No supervisado", "Busca grupos o patrones sin etiquetas."],
-          ["Autosupervisado", "Obtiene señales de los propios datos."],
-          ["Por refuerzo", "Aprende mediante recompensas o penalizaciones."],
+          [
+            "Supervisado: ejemplos con respuesta",
+            "Aprende con ejercicios que ya están marcados como correctos o incorrectos.",
+          ],
+          [
+            "No supervisado: buscar grupos",
+            "Agrupa patrones de uso en una plataforma sin etiquetas previas. Los grupos necesitan interpretación.",
+          ],
+          [
+            "Autosupervisado: pistas del propio material",
+            "El entrenamiento puede usar el texto disponible para aprender a predecir partes de una secuencia.",
+          ],
+          [
+            "Por refuerzo: aprender de resultados",
+            "En un juego, el sistema ajusta sus acciones según las recompensas o penalizaciones que recibe.",
+          ],
         ],
         note: [
-          "En el aula",
-          "Una sugerencia automática de práctica necesita revisión docente; no debe etiquetar al estudiante.",
+          "Un patrón no define a una persona",
+          "Si una plataforma sugiere una ruta de práctica, el docente la revisa. La recomendación no debe convertirse en una etiqueta para el estudiante.",
         ],
       },
       {
         title: "Deep Learning: aprendizaje profundo",
+        intro:
+          "Es una rama del aprendizaje automático que usa redes neuronales con varias capas. Cada capa transforma la información antes de pasarla a la siguiente.",
         points: [
+          ["Para qué sirve", "Puede ayudar a reconocer rasgos en imágenes, sonidos o textos."],
           [
-            "Varias capas",
-            "Las redes transforman la información para detectar rasgos de imágenes, audio o texto.",
+            "Qué necesita",
+            "Su rendimiento depende de los datos, la capacidad de cómputo y cómo se realiza el entrenamiento.",
           ],
-          [
-            "En la práctica",
-            "Suele demandar datos y cómputo. Puede apoyar la transcripción, aunque la precisión varía con el audio, el idioma y el acento.",
-          ],
+        ],
+        example: [
+          "Subtítulos de una clase",
+          "Una transcripción puede ayudar a seguir el audio. Revísala: la calidad de la grabación, el acento o el idioma pueden afectar el resultado.",
         ],
       },
       {
         title: "Redes neuronales artificiales",
         points: [
-          ["Conexiones", "Unidades matemáticas reciben, transforman y transmiten valores."],
           [
-            "Ajuste",
-            "El entrenamiento cambia el peso de las conexiones. La red no reproduce un cerebro biológico.",
+            "Unidades conectadas",
+            "Cada unidad recibe valores, hace cálculos y envía el resultado a otras unidades de la red.",
           ],
+          [
+            "Pesos de las conexiones",
+            "Son valores que influyen en cuánto aporta una señal. Al entrenar la red, se ajustan para mejorar su desempeño.",
+          ],
+        ],
+        note: [
+          "La analogía tiene un límite",
+          "Una red neuronal artificial es un modelo matemático, no un cerebro humano.",
         ],
       },
       {
         title: "Modelos de lenguaje: modelos estadísticos, NLM y LLM",
+        intro:
+          "Estos modelos estiman qué elementos del lenguaje suelen aparecer juntos o en qué orden. No todos lo hacen del mismo modo.",
         points: [
-          ["Estadísticos", "Estiman probabilidades con frecuencias observadas, como los n-gramas."],
-          ["NLM · modelos neuronales", "Usan redes para captar relaciones de contexto."],
           [
-            "LLM · grandes modelos de lenguaje",
-            "Usan grandes corpus y muchos parámetros. Pueden resumir o traducir, pero también inventar referencias.",
+            "Estadísticos",
+            "Usan frecuencias observadas en colecciones de textos. Los n-gramas, por ejemplo, permiten observar secuencias cortas de palabras o fragmentos.",
+          ],
+          [
+            "NLM: modelos neuronales",
+            "Representan palabras o fragmentos con números y usan redes para captar relaciones entre ellos en su contexto.",
+          ],
+          [
+            "LLM: grandes modelos de lenguaje",
+            "Se entrenan con grandes colecciones de textos y muchos parámetros. Pueden resumir o traducir, pero también dar datos desactualizados o inventar referencias.",
           ],
         ],
         note: [
-          "¿Qué significa SLM?",
-          "También puede significar «modelo pequeño de lenguaje»; no lo confundas con la familia estadística clásica.",
+          "Cuidado con la sigla SLM",
+          "También se usa para «modelos pequeños de lenguaje». Aquí llamamos «modelos estadísticos» a la familia clásica.",
         ],
       },
       {
         title: "Inteligencia artificial generativa",
         points: [
-          ["Qué genera", "Texto, imágenes, audio, video o código a partir de patrones aprendidos."],
           [
-            "Cómo se construye",
-            "Puede usar Transformer, difusión o redes generativas adversarias. No toda IA generativa es un modelo de lenguaje.",
+            "Qué produce",
+            "Crea texto, imágenes, audio, video o código a partir de patrones aprendidos y de las entradas que recibe.",
+          ],
+          [
+            "Qué técnicas usa",
+            "Puede usar modelos Transformer, de difusión o redes generativas adversarias. Un generador de imágenes no tiene por qué ser un modelo de lenguaje.",
           ],
         ],
-        note: ["El prompt orienta", "Una instrucción clara ayuda, pero no garantiza exactitud."],
+        example: [
+          "De la instrucción al borrador",
+          "Puedes pedir un resumen de una lectura. El resumen es un punto de partida: comprueba si conserva las ideas del texto y si incluye afirmaciones que no aparecen allí.",
+        ],
+        note: [
+          "El prompt orienta, no garantiza",
+          "Una instrucción más clara ayuda a pedir el resultado deseado, pero no garantiza su exactitud.",
+        ],
       },
     ],
   },
   {
     label: "IA generativa en el aula",
     title: "IA generativa y modelos de lenguaje en el aula",
-    lead: "Usa la respuesta como punto de partida: contrástala y revisa lo que aporta.",
+    lead: "Una respuesta rápida solo es útil para aprender si puedes entenderla, comprobarla y usarla con un propósito.",
     source: "Miao y Holmes, 2023.",
     topics: [
       {
         title: "Usos posibles con estudiantes",
+        intro:
+          "Elige una tarea que conserve tu participación: preguntar, comparar, revisar o practicar.",
         points: [
-          ["Explorar", "Pide ejemplos y compáralos con materiales de clase."],
-          ["Practicar idiomas", "Simula conversaciones y revisa vocabulario."],
-          ["Escribir", "Mejora borradores sin delegar la autoría."],
-          ["Estudiar", "Crea preguntas o tarjetas y verifica las respuestas."],
-          ["Acceder", "Prueba subtítulos, reformulación o lectura en voz alta."],
+          [
+            "Explorar un concepto",
+            "Pide una analogía y comprueba en qué se parece al concepto y en qué deja de servir.",
+          ],
+          [
+            "Practicar un idioma",
+            "Simula una conversación y compara el vocabulario sugerido con lo visto en clase.",
+          ],
+          [
+            "Mejorar un borrador",
+            "Pide observaciones sobre la claridad. Decide tú qué cambios hacer y conserva la autoría.",
+          ],
+          [
+            "Preparar un repaso",
+            "Convierte una lectura en preguntas y contéstalas antes de revisar las respuestas sugeridas.",
+          ],
+          [
+            "Acceder al material",
+            "Prueba subtítulos, lectura en voz alta o una reformulación y verifica que respondan a la necesidad.",
+          ],
+        ],
+        example: [
+          "Repasar con preguntas",
+          "Pide preguntas sobre un texto de clase. Responde sin mirar y luego comprueba tanto tus respuestas como las de la herramienta con el texto original.",
+        ],
+        note: [
+          "La herramienta es un apoyo",
+          "Una respuesta generada no demuestra lo que aprendiste. Explica con tus palabras y justifica lo que conservas o corriges.",
         ],
       },
       {
         title: "Usos posibles para docentes",
         points: [
-          ["Planificar", "Esboza objetivos, secuencias y preguntas."],
-          ["Adaptar", "Ajusta lecturas y ejercicios al grupo."],
-          ["Preparar materiales", "Crea borradores de ejemplos, rúbricas y listas de cotejo."],
-          ["Retroalimentar", "Usa sugerencias iniciales; conserva el juicio docente."],
-          ["Formarse", "Compara propuestas y verifica las fuentes."],
+          [
+            "Planificar",
+            "Pide un borrador de secuencia y comprueba si sus actividades conducen al objetivo de la clase.",
+          ],
+          [
+            "Adaptar",
+            "Compara versiones de una lectura con distinta dificultad y revisa que conserven las ideas importantes.",
+          ],
+          [
+            "Preparar materiales",
+            "Usa ejemplos, casos y rúbricas generadas como borradores para revisar.",
+          ],
+          [
+            "Retroalimentar",
+            "Pide preguntas orientadoras sin delegar la valoración del trabajo ni perder de vista el contexto del estudiante.",
+          ],
+          [
+            "Formarse",
+            "Compara estrategias didácticas y verifica las fuentes antes de aplicarlas.",
+          ],
         ],
       },
       {
         title: "Cómo formular un prompt con intención pedagógica",
-        intro: "Indica rol, tarea, contexto, destinatario, formato y límites.",
+        intro:
+          "Un prompt es la instrucción que das a la herramienta. En el ejemplo del ciclo del agua, selecciona cada parte para ver qué aporta al pedido.",
         feature: "prompt",
         note: [
-          "Antes de aplicar",
-          "Revisa exactitud, pertinencia, edad, accesibilidad y viabilidad.",
+          "La revisión ocurre después",
+          "Antes de usar la actividad, verifica la exactitud científica, la edad del grupo, el currículo y si los materiales son accesibles y viables.",
         ],
       },
       {
         title: "Tres retos: evaluación, dependencia y validación",
         points: [
           [
-            "Evaluación",
-            "Pide borradores o defensa de decisiones. Aclara cuándo se permite la IA y cómo se declara.",
+            "Evaluar el proceso",
+            "Pide borradores, anotaciones o una defensa oral. Aclara cuándo se permite usar IA y cómo declarar ese uso.",
           ],
-          ["Dependencia", "Contrasta citas y enlaces con fuentes independientes."],
-          ["Validación", "Comprueba edad, privacidad, accesibilidad, sesgos, costos y currículo."],
+          [
+            "Evitar la dependencia",
+            "No aceptes una respuesta por su tono seguro. Abre las citas y contrasta las afirmaciones con fuentes independientes.",
+          ],
+          [
+            "Validar antes de usar",
+            "Comprueba edad recomendada, privacidad, accesibilidad, sesgos, costos y relación con el currículo.",
+          ],
         ],
       },
     ],
@@ -252,60 +416,100 @@ export const lessons: Lesson[] = [
   {
     label: "IA y educación",
     title: "Vinculación de la IA con la educación",
-    lead: "El objetivo pedagógico va primero; la herramienta viene después.",
+    lead: "Antes de abrir una herramienta, define qué necesita aprender el grupo y cómo sabrás si lo consiguió.",
     source:
       "Miao et al., 2021 y 2024; Miao y Holmes, 2023; Miao y Cukurova, 2024; UNESCO, 2019 y 2021.",
     topics: [
       {
         title: "Qué se entiende por IA en educación",
+        intro:
+          "Abarca el diseño, la selección y el uso de sistemas de IA para enseñar, aprender, evaluar, investigar o gestionar actividades educativas.",
         points: [
-          ["Ámbitos", "Enseñanza, aprendizaje, evaluación, investigación y gestión."],
           [
-            "Herramientas",
-            "Tutores, sistemas adaptativos y asistentes generativos. Una página que solo muestra información no es necesariamente IA.",
+            "Herramientas diseñadas para aprender",
+            "Un tutor o un sistema de práctica adaptativa puede haberse creado para una tarea educativa concreta.",
           ],
+          [
+            "Herramientas de uso general",
+            "Un asistente generativo puede usarse en clase aunque no se haya creado para enseñar. Su utilidad depende de la actividad y de la orientación docente.",
+          ],
+        ],
+        example: [
+          "Mostrar no es recomendar",
+          "Una página que presenta los mismos ejercicios de fracciones a todo el grupo es un recurso digital. Un sistema que analiza respuestas y sugiere otros ejercicios puede usar IA para recomendar.",
+        ],
+        note: [
+          "El objetivo va primero",
+          "No elijas una herramienta solo porque incorpora IA. Decide si ayuda a una tarea de aprendizaje concreta.",
         ],
       },
       {
         title: "Cómo puede ayudar a los estudiantes",
         points: [
-          ["Comprender y practicar", "Explora ejemplos, ejercicios y retroalimentación."],
-          ["Ganar autonomía", "Formula preguntas y evalúa distintas respuestas."],
-          ["Acceder", "Prueba subtítulos, voz a texto o traducción según la necesidad."],
+          [
+            "Comprender y practicar",
+            "Pide otra explicación de un tema y úsala para identificar qué parte aún necesitas repasar.",
+          ],
+          [
+            "Ganar autonomía",
+            "Compara opciones y explica por qué eliges una; no dejes que el sistema decida por ti.",
+          ],
+          [
+            "Acceder a materiales",
+            "Prueba voz a texto, subtítulos o traducción y revisa si la ayuda funciona para la persona y el contexto.",
+          ],
         ],
       },
       {
         title: "Cómo puede ayudar a los docentes",
         points: [
-          ["Materiales", "Prepara y adapta planes, actividades y rúbricas."],
           [
-            "Evaluación",
-            "Detecta patrones para revisarlos, sin convertir datos incompletos en diagnósticos.",
+            "Preparar recursos",
+            "Adapta un borrador de actividad al nivel, los objetivos y los recursos del grupo.",
           ],
-          ["Formación", "Explora estrategias didácticas y compara propuestas."],
+          [
+            "Revisar el progreso",
+            "Usa patrones de errores para decidir qué revisar con los estudiantes, no para asignarles un diagnóstico automático.",
+          ],
+          [
+            "Reflexionar sobre la práctica",
+            "Compara propuestas didácticas y evalúa qué estrategia conviene a tu grupo.",
+          ],
         ],
         note: [
-          "Decisiones de alto impacto",
-          "No delegues calificaciones u otras decisiones importantes a una puntuación automática.",
+          "La calificación exige juicio profesional",
+          "Las decisiones importantes no deben depender solo de una puntuación automática.",
         ],
       },
       {
         title: "El rol de la IA: complementar, no sustituir",
         points: [
-          ["El docente orienta", "Define objetivos, acompaña y evalúa."],
-          ["El estudiante participa", "Pregunta, analiza, crea y reflexiona."],
-          ["Las personas deciden", "Prioriza derechos, equidad e inclusión."],
+          [
+            "El docente orienta",
+            "Define los objetivos, acompaña al grupo y evalúa con criterios pedagógicos.",
+          ],
+          [
+            "El estudiante participa",
+            "Formula preguntas, verifica, crea y explica su razonamiento.",
+          ],
+          [
+            "Las personas deciden",
+            "La adopción debe respetar la equidad, la inclusión y los derechos de quienes aprenden.",
+          ],
         ],
       },
       {
         title: "¿Utilizar IA equivale a no hacer nada?",
         points: [
-          ["Uso pasivo", "Copiar sin examinar reduce la práctica."],
-          ["Uso activo", "Comparar fuentes y justificar cambios hace visible el razonamiento."],
+          [
+            "Uso pasivo",
+            "Copiar una respuesta sin examinarla quita práctica y puede ocultar qué parte no entendiste.",
+          ],
+          ["Uso activo", "Contrastar, corregir y justificar cambios hace visible tu razonamiento."],
         ],
-        note: [
-          "Actividad: efecto invernadero",
-          "Contrasta una explicación generada con un texto científico. Corrígela y justifica los cambios.",
+        example: [
+          "El efecto invernadero",
+          "Compara una explicación generada con un texto científico. Marca lo correcto, corrige los errores y explica qué evidencia respalda cada cambio.",
         ],
       },
       {
@@ -313,15 +517,15 @@ export const lessons: Lesson[] = [
         points: [
           [
             "Docentes",
-            "UNESCO reúne 15 competencias: principios centrados en las personas, ética, fundamentos, pedagogía y desarrollo profesional.",
+            "UNESCO reúne 15 competencias en cinco dimensiones: enfoque humano, ética, fundamentos y aplicaciones, pedagogía con IA y desarrollo profesional.",
           ],
           [
             "Estudiantes",
-            "UNESCO reúne 12 competencias: principios centrados en las personas, ética, técnicas, aplicaciones y diseño.",
+            "UNESCO reúne 12 competencias en cuatro dimensiones: enfoque humano, ética, técnicas y aplicaciones, y diseño de sistemas de IA.",
           ],
           [
             "En la práctica",
-            "Alfabetización digital, criterio ético, pensamiento crítico, creatividad, colaboración y nociones de datos y algoritmos.",
+            "Verificar fuentes, reconocer sesgos, colaborar y justificar cuándo conviene usar IA son maneras de aplicar esas competencias.",
           ],
         ],
       },
@@ -330,54 +534,136 @@ export const lessons: Lesson[] = [
   {
     label: "Herramientas y plataformas",
     title: "Herramientas y plataformas para la educación",
-    lead: "Son ejemplos, no recomendaciones. Verifica acceso, edad mínima y funciones en los sitios oficiales.",
+    lead: "Empieza por la tarea: ¿quieres practicar, consultar fuentes, preparar una actividad o crear un recurso?",
     source: "Sitios y páginas de ayuda oficiales citados en el documento.",
     topics: [
-      { title: "Asistentes conversacionales de propósito general", feature: "tools-0" },
-      { title: "Investigación y trabajo con fuentes", feature: "tools-1" },
-      { title: "Diseño y creación de contenidos", feature: "tools-2" },
-      { title: "Educación y aprendizaje", feature: "tools-3" },
+      {
+        title: "Asistentes conversacionales de propósito general",
+        intro:
+          "Responden en forma de diálogo. Pueden ayudar a explorar un tema o a preparar un borrador, pero no sustituyen las fuentes de clase.",
+        feature: "tools-0",
+        example: [
+          "Comparar explicaciones",
+          "Pide dos versiones de una explicación y decide, con el material de clase, cuál es más clara y cuál está mejor respaldada.",
+        ],
+        note: [
+          "Los nombres son ejemplos, no recomendaciones",
+          "Consulta los sitios oficiales para confirmar funciones, edad mínima, privacidad y condiciones de acceso antes de elegir.",
+        ],
+      },
+      {
+        title: "Investigación y trabajo con fuentes",
+        intro:
+          "Algunas herramientas buscan en la web o en literatura científica; otras trabajan con los documentos que seleccionas. Identifica de dónde sale cada respuesta.",
+        feature: "tools-1",
+        example: [
+          "Volver al documento original",
+          "Después de recibir un resumen, abre la fuente citada y localiza el pasaje que respalda la afirmación.",
+        ],
+      },
+      {
+        title: "Diseño y creación de contenidos",
+        intro:
+          "Sirven para preparar borradores visuales. Revisa qué comunican y qué puedes publicar según las licencias.",
+        feature: "tools-2",
+        example: [
+          "Preparar una infografía",
+          "Usa un borrador para organizar las ideas. Antes de compartirlo, comprueba el contenido, la legibilidad y las condiciones de uso de las imágenes.",
+        ],
+      },
+      {
+        title: "Educación y aprendizaje",
+        intro:
+          "Un tutor, unas tarjetas de estudio y una práctica de idiomas apoyan tareas diferentes. Elige según lo que necesitas practicar.",
+        feature: "tools-3",
+      },
       {
         title: "Criterios para seleccionar una herramienta",
+        intro:
+          "Usa la lista para revisar una herramienta antes de llevarla al aula o recomendarla al grupo.",
         feature: "criteria",
-        note: ["Decide en contexto", "La lista orienta la revisión; no certifica la herramienta."],
+        note: [
+          "La lista orienta; no certifica",
+          "Si una herramienta no es adecuada para la edad o no está autorizada para los datos que requiere, busca otra opción para cumplir el mismo objetivo.",
+        ],
       },
     ],
   },
   {
     label: "Beneficios y desafíos",
     title: "Beneficios y desafíos de la IA en la educación",
-    lead: "Los beneficios dependen de la actividad, las herramientas y la supervisión.",
+    lead: "Por cada ayuda que ofrece la IA, pregúntate qué hay que revisar para que de verdad sirva al aprendizaje.",
     source: "Miao y Holmes, 2023; UNESCO, 2021 y 2025.",
     topics: [
       {
         title: "Beneficios potenciales y condiciones",
-        intro: "Selecciona un beneficio y compáralo con su precaución.",
+        intro: "Selecciona un beneficio y compara la oportunidad con su precaución.",
         feature: "benefits",
+        example: [
+          "Practicar con pistas",
+          "Si un sistema propone un ejercicio más sencillo, revisa si esa práctica ayuda a superar el error o si hace falta otro tipo de apoyo.",
+        ],
+        note: [
+          "El beneficio no es automático",
+          "Importan la calidad del recurso, la preparación docente, las condiciones de acceso y cómo se usa la herramienta en la actividad.",
+        ],
       },
       {
         title: "Principales desafíos",
         points: [
-          ["Errores", "Verifica afirmaciones y citas."],
-          ["Sesgos", "Identifica estereotipos y grupos poco representados."],
-          ["Privacidad", "No compartas datos de menores en herramientas no autorizadas."],
-          ["Brecha digital", "Considera conectividad, dispositivos y costos."],
-          ["Dependencia", "Conserva tiempo para leer, escribir y resolver sin ayuda."],
-          ["Autoría", "Declara el uso de IA y respeta fuentes y licencias."],
-          ["Responsabilidad", "Aclara límites y quién responde por el resultado."],
-          ["Impacto ambiental", "Entrenar y operar sistemas puede consumir energía y materiales."],
+          [
+            "Errores",
+            "Una cita puede sonar convincente y no existir. Búscala en la fuente original.",
+          ],
+          [
+            "Sesgos",
+            "Revisa si algunos grupos, contextos o modos de expresión están poco representados o reciben un trato desigual.",
+          ],
+          [
+            "Privacidad",
+            "No escribas nombres, calificaciones ni otros datos identificables en servicios no autorizados.",
+          ],
+          [
+            "Brecha digital",
+            "Si no todo el grupo tiene conexión, dispositivo o acceso de pago, ofrece otra forma de participar.",
+          ],
+          ["Dependencia", "Reserva momentos para leer, escribir y resolver sin asistencia."],
+          [
+            "Autoría",
+            "Declara cómo usaste IA, cita las fuentes consultadas y respeta las licencias.",
+          ],
+          [
+            "Responsabilidad",
+            "Averigua qué puede hacer el sistema, qué límites tiene y quién responde por el resultado.",
+          ],
+          [
+            "Impacto ambiental",
+            "El entrenamiento y el uso de algunos sistemas requieren energía, infraestructura y materiales.",
+          ],
         ],
       },
       {
         title: "Pautas para un uso responsable",
         points: [
-          ["Verifica", "Contrasta la información con fuentes originales."],
-          ["Protege", "Usa solo plataformas autorizadas para datos escolares."],
-          ["Declara", "Explica para qué utilizaste IA."],
-          ["Supervisa", "Mantén el control humano sobre las decisiones."],
-          ["Pide evidencias", "Que el estudiante explique y justifique."],
-          ["Evalúa", "Revisa edad, accesibilidad, sesgos y condiciones."],
-          ["Ofrece alternativas", "Incluye a quienes no pueden usar la herramienta."],
+          ["Verifica", "Contrasta los datos y ejemplos con fuentes rastreables."],
+          ["Protege", "Utiliza solo herramientas autorizadas para los datos escolares."],
+          ["Declara", "Explica cuándo usaste IA y para qué, según las reglas de la actividad."],
+          [
+            "Supervisa",
+            "Conserva la intervención humana en la planificación, la evaluación y las decisiones.",
+          ],
+          [
+            "Pide evidencias",
+            "Valora cómo el estudiante explica, contrasta y justifica su respuesta.",
+          ],
+          [
+            "Evalúa",
+            "Comprueba que la herramienta se ajusta a la edad y al contexto y que no excluye ni discrimina.",
+          ],
+          [
+            "Ofrece alternativas",
+            "Garantiza que la tarea pueda hacerse aunque no se disponga de conexión, dispositivo o suscripción.",
+          ],
         ],
       },
     ],
@@ -385,54 +671,89 @@ export const lessons: Lesson[] = [
   {
     label: "Futuro de la IA",
     title: "El futuro de la IA en la educación",
-    lead: "Son escenarios posibles, no promesas de mejores aprendizajes.",
+    lead: "Imagina cómo podría cambiar una clase y qué condiciones harían deseable ese cambio.",
     source: "UNESCO, 2025 y 2026; Miao y Cukurova, 2024; Valentini, 2026.",
     topics: [
       {
         title: "Tendencias que pueden desarrollarse",
         points: [
-          ["Tutores virtuales", "Ofrecen pistas para razonar, no solo respuestas."],
-          ["Aprendizaje adaptativo", "Ajusta la práctica con datos pertinentes y revisión humana."],
+          [
+            "Tutores virtuales",
+            "Podrían ofrecer pistas y nuevos ejercicios en vez de entregar directamente la respuesta.",
+          ],
+          [
+            "Práctica adaptativa",
+            "Podría ajustar la dificultad al progreso con datos pertinentes, criterios claros y revisión humana.",
+          ],
           [
             "Aulas con recursos inteligentes",
-            "Usa analítica y accesibilidad sin recopilar datos de más.",
+            "Podrían integrar analítica del aprendizaje, traducción y apoyos de accesibilidad sin recoger datos innecesarios.",
           ],
-          ["Contenido multimodal", "Combina texto, imagen, audio, video y simulaciones."],
-          ["Evaluación de procesos", "Da espacio a portafolios, debates y borradores."],
-          ["Gestión", "Analiza información sin automatizar decisiones de alto impacto."],
+          [
+            "Contenido multimodal",
+            "Combinar texto, imagen, audio o simulación permitiría comparar cómo explica cada formato el mismo tema.",
+          ],
+          [
+            "Evaluación del proceso",
+            "Los portafolios, debates y borradores pueden mostrar cómo se llegó al resultado.",
+          ],
+          [
+            "Apoyo a la gestión",
+            "La IA puede ayudar a analizar información institucional sin dejarle decisiones importantes que no se puedan explicar o revisar.",
+          ],
+        ],
+        example: [
+          "Una pista en lugar de la solución",
+          "Imagina un tutor que, ante un error de fracciones, pregunta si los denominadores son iguales. La pista sirve si el estudiante puede explicar qué hará después.",
+        ],
+        note: [
+          "Una posibilidad no es una promesa",
+          "Los resultados dependen de decisiones pedagógicas, políticas, formación docente y condiciones de cada comunidad.",
         ],
       },
       {
         title: "Nuevas competencias de los estudiantes",
         points: [
-          ["Alfabetización en IA", "Comprender capacidades, entrenamiento, límites y riesgos."],
+          [
+            "Alfabetización en IA",
+            "Aprende a explicar para qué sirve un sistema, cómo se ajusta y por qué puede equivocarse.",
+          ],
           [
             "Ciudadanía digital",
-            "Verificar fuentes, proteger datos y colaborar con criterio ético.",
+            "Comprueba fuentes, protege datos y colabora con otras personas sin dejar de aplicar criterio propio.",
           ],
         ],
       },
       {
         title: "Transformación del rol docente",
         points: [
-          ["Seleccionar y diseñar", "Evalúa materiales y diseña experiencias."],
-          ["Mediar y decidir", "Acompaña al grupo y decide cuándo conviene trabajar sin IA."],
+          [
+            "Seleccionar y diseñar",
+            "Evalúa la calidad de los materiales y prepara experiencias con un objetivo claro.",
+          ],
+          [
+            "Mediar y decidir",
+            "Acompaña al grupo y decide cuándo da mejores resultados una actividad con IA y cuándo conviene hacerla sin ella.",
+          ],
         ],
       },
       {
         title: "Perspectivas para América Latina y el Caribe",
         intro:
-          "UNESCO IESALC estudió 200 instituciones de educación superior de 19 países. Los datos corresponden a esa muestra.",
+          "UNESCO IESALC estudió 200 instituciones de educación superior de 19 países. Lee las cifras como resultados de esa muestra, no de todas las universidades de la región.",
         feature: "region",
         points: [
-          ["Adopción y planificación", "Acceder a IA no garantiza mejores aprendizajes."],
           [
-            "Prioridades",
-            "Formación, infraestructura, privacidad, políticas y materiales en lenguas locales.",
+            "Usar no equivale a planificar",
+            "Probar IA en alguna tarea no es lo mismo que tener una estrategia institucional.",
+          ],
+          [
+            "Prioridades regionales",
+            "Fortalecer la infraestructura y la formación docente, proteger la privacidad y contar con materiales en español y otras lenguas locales.",
           ],
           [
             "Observatorio de UNESCO",
-            "Vincula instituciones para generar evidencia y fortalecer capacidades.",
+            "Vincula instituciones para reunir evidencia y fortalecer sus capacidades.",
           ],
         ],
       },
@@ -441,14 +762,42 @@ export const lessons: Lesson[] = [
   {
     label: "Glosario y recursos",
     title: "Recursos para seguir aprendiendo",
-    lead: "Busca un concepto o explora los materiales recomendados.",
+    lead: "Usa el glosario para aclarar palabras nuevas y elige un material según lo que quieras profundizar.",
     source:
       "UNESCO; Universidad de Helsinki y MinnaLearn; Microsoft Learn; OCDE; Stanford HAI; UNESCO IESALC; BID.",
     topics: [
-      { title: "Glosario básico", feature: "glossary" },
-      { title: "Videos y materiales audiovisuales", feature: "resources-0" },
-      { title: "Cursos gratuitos o con acceso abierto", feature: "resources-1" },
-      { title: "Organizaciones y centros de referencia", feature: "resources-2" },
+      {
+        title: "Glosario básico",
+        intro:
+          "Escribe un término para encontrar su definición. Luego intenta explicarlo con tus palabras.",
+        feature: "glossary",
+        example: [
+          "Una palabra en contexto",
+          "Busca «alucinación». Piensa en una respuesta que cita un artículo inexistente y explica por qué abrir la fuente es parte de la comprobación.",
+        ],
+        note: [
+          "Comprender es poder aplicar",
+          "Además de recordar una definición, reconoce un ejemplo, explica por qué encaja y señala qué habría que verificar.",
+        ],
+      },
+      {
+        title: "Videos y materiales audiovisuales",
+        intro:
+          "Si estás empezando, elige un video introductorio. Anota una idea que puedas explicar y una pregunta para discutir en clase.",
+        feature: "resources-0",
+      },
+      {
+        title: "Cursos gratuitos o con acceso abierto",
+        intro:
+          "Escoge según tu meta: comprender conceptos, aplicar IA a la enseñanza o profundizar en ética. Comprueba las condiciones de acceso y certificación.",
+        feature: "resources-1",
+      },
+      {
+        title: "Organizaciones y centros de referencia",
+        intro:
+          "Si necesitas comprobar una definición o investigar un problema educativo, consulta las publicaciones de la institución correspondiente y revisa su fecha y alcance.",
+        feature: "resources-2",
+      },
     ],
   },
 ];
@@ -508,27 +857,27 @@ export const quizQuestions = [
 export const steps: KeyPoint[] = [
   [
     "Definir el objetivo",
-    "Identifica la tarea: reconocer objetos, clasificar textos, predecir, recomendar o generar.",
+    "La tarea es recomendar ejercicios de fracciones a partir de errores frecuentes, no determinar por qué un estudiante tiene dificultades.",
   ],
   [
     "Preparar los datos",
-    "Organiza información pertinente, representativa, actualizada y de uso legítimo.",
+    "Reúne ejemplos de respuestas que representen distintas formas de resolver los ejercicios. Comprueba la calidad de los registros y que esté permitido usarlos.",
   ],
   [
     "Entrenar o configurar",
-    "Ajusta parámetros con ejemplos o configura reglas y conocimientos según el método.",
+    "Según el método, ajusta el modelo con ejemplos o establece reglas que relacionen ciertos errores con ejercicios de práctica.",
   ],
   [
     "Probar y evaluar",
-    "Usa datos o situaciones no vistos en el entrenamiento y revisa rendimiento, sesgos, errores y seguridad.",
+    "Prueba el sistema con respuestas que no se usaron para ajustarlo. Revisa si las recomendaciones son pertinentes y si hay errores, sesgos o riesgos.",
   ],
   [
     "Inferir y obtener un resultado",
-    "Una entrada nueva produce una clasificación, predicción, recomendación o contenido.",
+    "El sistema recibe un ejercicio nuevo, reconoce un patrón en la respuesta y propone una actividad de práctica.",
   ],
   [
     "Supervisar y mejorar",
-    "Personas responsables comprueban si la salida es correcta, justa y útil. El modelo no necesariamente se reentrena después de usarlo.",
+    "El docente revisa el trabajo y decide si la actividad sugerida ayuda. Usar el sistema no significa que el modelo se vuelva a entrenar después de cada respuesta.",
   ],
 ];
 
@@ -571,33 +920,33 @@ export const criteria: KeyPoint[] = [
 export const benefits: [string, string, string][] = [
   [
     "Personalización",
-    "Explicaciones, ejemplos o actividades con distintos niveles de dificultad.",
-    "Los ajustes pueden ser incorrectos o etiquetar al estudiante con datos incompletos. El docente verifica y complementa.",
+    "Ofrecer otra explicación o variar la dificultad de los ejercicios de práctica.",
+    "Comprueba si el cambio responde a la dificultad real. Una recomendación basada en pocos datos no define al estudiante.",
   ],
   [
     "Retroalimentación",
-    "Preguntas, comentarios iniciales y práctica de ejercicios con rapidez.",
-    "El sistema no detecta todos los errores ni entiende siempre el razonamiento. No debe ser la única base de evaluación.",
+    "Sugerir una pista o una pregunta para que el estudiante revise cómo resolvió un ejercicio.",
+    "Pide que el estudiante explique su razonamiento. La herramienta puede pasar por alto errores y no debe ser la única base para evaluar.",
   ],
   [
     "Accesibilidad",
-    "Subtítulos, transcripción, lectura, traducción y reformulación de materiales.",
-    "Prueba la herramienta con sus usuarios: puede fallar con acentos, lenguas indígenas, variantes del español o necesidades específicas.",
+    "Ofrecer subtítulos, transcripciones o una lectura en voz alta para consultar un material de distintas maneras.",
+    "Prueba el recurso con quienes lo usarán. Puede cometer errores con ciertos acentos, lenguas indígenas o variedades del español.",
   ],
   [
     "Apoyo docente",
-    "Borradores de planes, rúbricas, ejemplos y recursos.",
-    "Reserva tiempo de revisión y evita materiales que ignoren el contexto sociocultural.",
+    "Preparar un borrador de rúbrica o de plan de clase para revisarlo.",
+    "Ajusta el borrador a los objetivos, recursos y contexto del grupo. Reserva tiempo para comprobarlo antes de usarlo.",
   ],
   [
     "Investigación",
-    "Exploración de temas, localización de fuentes y resumen de textos.",
-    "Una referencia puede ser inventada o dudosa. Rastrea los documentos originales y comprueba las perspectivas omitidas.",
+    "Proponer fuentes para empezar a investigar un tema o resumir un texto largo.",
+    "Abre los documentos originales: una cita puede no existir o no respaldar la afirmación. El resumen también puede dejar fuera otras perspectivas.",
   ],
   [
     "Creatividad",
-    "Exploración de ideas, prototipos y alternativas para un problema.",
-    "El uso mecánico puede reducir la elaboración propia, la perseverancia y la resolución autónoma.",
+    "Explorar dos o más formas de resolver un problema o presentar un proyecto.",
+    "Compara las opciones y desarrolla tu propia propuesta. Aceptar sin revisar la primera respuesta puede reducir la práctica de resolver por cuenta propia.",
   ],
 ];
 
@@ -625,7 +974,10 @@ export const glossary: KeyPoint[] = [
     "IA generativa",
     "Sistemas que pueden producir contenido nuevo, como texto, imágenes, audio, video o código.",
   ],
-  ["LLM", "Modelo grande de lenguaje entrenado para procesar y generar secuencias lingüísticas."],
+  [
+    "LLM",
+    "Modelo grande de lenguaje entrenado con grandes colecciones de textos para procesar y generar lenguaje.",
+  ],
   [
     "Alucinación",
     "Respuesta que presenta información falsa, inventada o no sustentada como si fuera correcta.",

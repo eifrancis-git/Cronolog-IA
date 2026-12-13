@@ -369,7 +369,7 @@ export default function App() {
             id="definicion"
             className="definition-card map-card"
             title="¿Qué es la IA?"
-            description="Sistemas que reconocen patrones, hacen predicciones o generan contenido a partir de datos."
+            description="Campo de la informática que crea sistemas para resolver tareas que suelen requerir capacidades humanas. Algunos aprenden de datos; otros siguen reglas."
             icon="brain"
           >
             <RobotArt />

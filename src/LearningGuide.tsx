@@ -322,16 +322,24 @@ function Topic({
           <dl className="guide-definitions">
             {topic.points.map(([label, text]) => (
               <div key={label}>
-                <dt>{label}</dt>
+                <dt>
+                  <strong>{label}</strong>
+                </dt>
                 <dd>{text}</dd>
               </div>
             ))}
           </dl>
         )}
         {topic.feature && <Feature feature={topic.feature} />}
+        {topic.example && (
+          <aside className="guide-inset">
+            <strong>Ejemplo: {topic.example[0]}</strong>
+            <p>{topic.example[1]}</p>
+          </aside>
+        )}
         {topic.note && (
           <aside className="guide-inset amber">
-            <strong>{topic.note[0]}</strong>
+            <strong>Idea clave: {topic.note[0]}</strong>
             <p>{topic.note[1]}</p>
           </aside>
         )}
