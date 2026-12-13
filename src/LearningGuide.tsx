@@ -1,0 +1,546 @@
+import { useRef, useState } from "react";
+import {
+  benefits,
+  criteria,
+  glossary,
+  lessons,
+  promptParts,
+  resources,
+  steps,
+  type LessonTopic,
+} from "./learningContent";
+import { platforms } from "./learningTools";
+import bibliography from "./bibliography.json";
+import "./learningGuide.css";
+
+const symbols = {
+  book: (
+    <>
+      <path d="M12 6v14m0-14C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1Z" />
+      <path d="M6 9h2m-2 4h2m8-4h2m-2 4h2" />
+    </>
+  ),
+  right: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  left: <path d="M20 12H5m6 6-6-6 6-6" />,
+  external: <path d="M6 18 18 6M8 6h10v10" />,
+  plus: <path d="M5 12h14m-7-7v14" />,
+  check: <path d="m5 12 4 4L19 6" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </>
+  ),
+} as const;
+
+function Glyph({ name, size = 18 }: { name: keyof typeof symbols; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {symbols[name]}
+    </svg>
+  );
+}
+
+function StepExplorer() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="guide-feature">
+      <div className="guide-choice-row" role="group" aria-label="Etapas del sistema">
+        {steps.map(([title], index) => (
+          <button
+            type="button"
+            key={title}
+            aria-label={`Paso ${index + 1}: ${title}`}
+            aria-pressed={index === active}
+            onClick={() => setActive(index)}
+          >
+            {String(index + 1).padStart(2, "0")}
+          </button>
+        ))}
+      </div>
+      <div className="guide-inset" aria-live="polite">
+        <strong>{steps[active][0]}</strong>
+        <p>{steps[active][1]}</p>
+      </div>
+    </div>
+  );
+}
+
+function PromptExplorer() {
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <div className="guide-feature">
+      <p className="guide-small">
+        Selecciona una pieza del prompt para identificarla en el ejemplo.
+      </p>
+      <div className="guide-choice-row" role="group" aria-label="Piezas del prompt">
+        {promptParts.map(([label], index) => (
+          <button
+            type="button"
+            key={label}
+            aria-pressed={active === index}
+            onClick={() => setActive(active === index ? null : index)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <blockquote className="guide-inset prompt-example">
+        {promptParts.map(([label, text], index) => (
+          <span key={label} className={active === index ? "prompt-active" : undefined}>
+            {text}{" "}
+          </span>
+        ))}
+      </blockquote>
+      {active !== null && (
+        <p className="guide-small" role="status">
+          {promptParts[active][0]}: {promptParts[active][1]}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Checklist() {
+  const [checked, setChecked] = useState<boolean[]>(() => criteria.map(() => false));
+  const total = checked.filter(Boolean).length;
+  return (
+    <div className="guide-feature">
+      <p className="guide-small" role="status">
+        <strong>
+          {total} de {criteria.length}
+        </strong>{" "}
+        criterios revisados
+      </p>
+      <div className="guide-checklist" role="group" aria-label="Criterios de selección">
+        {criteria.map(([label, text], index) => (
+          <label key={label}>
+            <input
+              type="checkbox"
+              checked={checked[index]}
+              onChange={(event) => {
+                const value = event.currentTarget.checked;
+                setChecked((items) => items.map((item, i) => (i === index ? value : item)));
+              }}
+            />
+            <span>
+              <strong>{label}</strong>
+              {text}
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BenefitExplorer() {
+  const [active, setActive] = useState(0);
+  const [, opportunity, caution] = benefits[active];
+  return (
+    <div className="guide-feature">
+      <div className="guide-choice-row" role="group" aria-label="Beneficios potenciales">
+        {benefits.map(([label], index) => (
+          <button
+            type="button"
+            key={label}
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="guide-pair" aria-live="polite">
+        <div className="guide-inset green">
+          <strong>Oportunidad</strong>
+          <p>{opportunity}</p>
+        </div>
+        <div className="guide-inset amber">
+          <strong>Precaución</strong>
+          <p>{caution}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Glossary() {
+  const [query, setQuery] = useState("");
+  function normalize(value: string) {
+    return value
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase()
+      .trim();
+  }
+  const shown = glossary.filter(([term, definition]) =>
+    normalize(`${term} ${definition}`).includes(normalize(query)),
+  );
+  return (
+    <div className="guide-feature">
+      <label className="guide-search">
+        <Glyph name="search" />
+        <input
+          type="search"
+          placeholder="Buscar, por ejemplo: sesgo"
+          aria-label="Buscar en el glosario"
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+        />
+      </label>
+      <p className="guide-small" role="status">
+        {shown.length} {shown.length === 1 ? "término" : "términos"}
+      </p>
+      {shown.length ? (
+        <dl className="guide-definitions">
+          {shown.map(([term, definition]) => (
+            <div key={term}>
+              <dt>{term}</dt>
+              <dd>{definition}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p>No encontramos coincidencias. Prueba con otro término.</p>
+      )}
+    </div>
+  );
+}
+
+function ToolCatalog({ group }: { group: number }) {
+  return (
+    <div className="guide-tools">
+      {platforms[group].map((tool) => (
+        <article className="guide-tool" key={tool.name}>
+          <header>
+            <img
+              src={`${import.meta.env.BASE_URL}platforms/${tool.icon}`}
+              width="28"
+              height="28"
+              loading="lazy"
+              alt={`Símbolo oficial de ${tool.name.split(" · ")[0]}`}
+            />
+            <h5>{tool.name}</h5>
+          </header>
+          <p>{tool.function}</p>
+          <p>
+            <strong>En el aula:</strong> {tool.use}
+          </p>
+          <details>
+            <summary>
+              Disponibilidad y precauciones <Glyph name="plus" size={15} />
+            </summary>
+            <p>{tool.caution}</p>
+          </details>
+          <a href={tool.url} className="guide-text-link">
+            Sitio oficial <Glyph name="external" size={15} />
+            <span className="sr-only"> de {tool.name}</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Feature({ feature }: { feature: string }) {
+  if (feature === "steps") return <StepExplorer />;
+  if (feature === "prompt") return <PromptExplorer />;
+  if (feature === "criteria") return <Checklist />;
+  if (feature === "benefits") return <BenefitExplorer />;
+  if (feature === "glossary") return <Glossary />;
+  if (feature === "timeline")
+    return (
+      <a className="guide-text-link" href="#evolucion">
+        Ir a la línea de tiempo <Glyph name="right" />
+      </a>
+    );
+  if (feature === "reflection")
+    return (
+      <a className="guide-text-link" href="#reflexion">
+        Leer la reflexión final <Glyph name="right" />
+      </a>
+    );
+  if (feature === "region")
+    return (
+      <div className="guide-pair">
+        <div className="guide-inset">
+          <b className="guide-stat">87 %</b>
+          <p>utilizaba IA al menos en un área de actividad.</p>
+        </div>
+        <div className="guide-inset green">
+          <b className="guide-stat">26 %</b>
+          <p>contaba con una estrategia institucional formal.</p>
+        </div>
+      </div>
+    );
+  if (feature === "bibliography")
+    return (
+      <ol className="guide-bibliography">
+        {bibliography.map(({ citation, url }) => (
+          <li key={citation}>
+            {citation}
+            {url && (
+              <>
+                {" "}
+                <a href={url} aria-label={`Consultar fuente: ${citation}`}>
+                  <Glyph name="external" size={15} />
+                  <span>Consultar fuente</span>
+                </a>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    );
+  if (feature.startsWith("tools-")) return <ToolCatalog group={Number(feature.at(-1))} />;
+  if (feature.startsWith("resources-"))
+    return (
+      <ul className="guide-resources">
+        {resources[Number(feature.at(-1))].map(([title, description, url]) => (
+          <li key={title}>
+            <a href={url} className="guide-text-link">
+              {title}
+              <Glyph name="external" size={16} />
+            </a>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+    );
+  return null;
+}
+
+function Topic({
+  topic,
+  number,
+  group,
+  initiallyOpen,
+}: {
+  topic: LessonTopic;
+  number: string;
+  group: string;
+  initiallyOpen: boolean;
+}) {
+  return (
+    <details className="guide-topic" name={group} open={initiallyOpen}>
+      <summary>
+        <span className="guide-topic-number">{number}</span>
+        <span>{topic.title}</span>
+        <span className="guide-topic-plus">
+          <Glyph name="plus" size={16} />
+        </span>
+      </summary>
+      <div className="guide-topic-body">
+        {topic.intro && <p>{topic.intro}</p>}
+        {topic.feature && <Feature feature={topic.feature} />}
+        {topic.points && (
+          <dl className="guide-definitions">
+            {topic.points.map(([label, text]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {topic.note && (
+          <aside className="guide-inset amber">
+            <strong>{topic.note[0]}</strong>
+            <p>{topic.note[1]}</p>
+          </aside>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function KnowledgeCheck({ check }: { check: NonNullable<(typeof lessons)[number]["check"]> }) {
+  const [answer, setAnswer] = useState<number | null>(null);
+  return (
+    <div className="guide-quiz">
+      <p className="guide-small">COMPRUEBA LO APRENDIDO</p>
+      <h4>{check.question}</h4>
+      <div className="guide-choice-row" role="group" aria-label={check.question}>
+        {check.options.map((option, index) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={answer === index}
+            onClick={() => setAnswer(index)}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      {answer !== null && (
+        <p className={`guide-feedback ${answer === check.correct ? "correct" : ""}`} role="status">
+          <strong>{answer === check.correct ? "¡Correcto!" : "No exactamente."}</strong>{" "}
+          {check.explanation}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function LearningGuide() {
+  const [active, setActive] = useState(0);
+  const [reviewed, setReviewed] = useState<number[]>([]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const lesson = lessons[active];
+  const isReviewed = reviewed.includes(active);
+  const formats = ["cyan", "lilac", "lime", "orange"] as const;
+
+  function moveTo(index: number) {
+    setActive(index);
+    window.requestAnimationFrame(() => headingRef.current?.focus());
+  }
+
+  return (
+    <section className="learning-guide" aria-labelledby="guide-title">
+      <div className="board-label" aria-hidden="true">
+        <span>
+          <Glyph name="book" size={15} /> GUÍA EN PROFUNDIDAD
+        </span>
+        <span className="board-line" />
+        <span>01 — 10</span>
+      </div>
+      <header className="guide-heading">
+        <div>
+          <h2 id="guide-title">Ruta de aprendizaje</h2>
+          <p>
+            Explora los diez capítulos del documento a tu ritmo. Abre los temas, prueba las
+            actividades y vuelve a las fuentes cuando lo necesites.
+          </p>
+        </div>
+        <div className="guide-meter">
+          <span id="guide-progress">
+            Capítulos revisados{" "}
+            <strong>
+              {reviewed.length} / {lessons.length}
+            </strong>
+          </span>
+          <progress value={reviewed.length} max={lessons.length} aria-labelledby="guide-progress" />
+        </div>
+      </header>
+      <div className="guide-layout">
+        <nav className="guide-index" aria-label="Capítulos de la ruta de aprendizaje">
+          <p>ÍNDICE DE CAPÍTULOS</p>
+          <ol>
+            {lessons.map(({ label }, index) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  aria-current={index === active ? "step" : undefined}
+                  aria-controls="guide-content"
+                  onClick={() => setActive(index)}
+                >
+                  <span className={`guide-index-digit ${formats[index % formats.length]}`}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    {label}
+                    {reviewed.includes(index) && <span className="sr-only">, revisado</span>}
+                  </span>
+                  {reviewed.includes(index) ? (
+                    <Glyph name="check" size={16} />
+                  ) : index === active ? (
+                    <Glyph name="right" size={16} />
+                  ) : null}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <label className="guide-compact-index">
+          <span>Elegir capítulo</span>
+          <select value={active} onChange={(event) => setActive(Number(event.currentTarget.value))}>
+            {lessons.map(({ label }, index) => (
+              <option key={label} value={index}>
+                {String(index + 1).padStart(2, "0")} · {label}
+                {reviewed.includes(index) ? " (revisado)" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <article
+          id="guide-content"
+          className={`card guide-card ${formats[active % formats.length]}`}
+          aria-labelledby="guide-lesson-title"
+        >
+          <span className="card-badge">
+            <Glyph name="book" size={16} /> Capítulo {String(active + 1).padStart(2, "0")}
+          </span>
+          <span className="card-index" aria-hidden="true">
+            /{String(lessons.length).padStart(2, "0")}
+          </span>
+          <h3 id="guide-lesson-title" tabIndex={-1} ref={headingRef}>
+            {lesson.title}
+          </h3>
+          <p className="guide-lead">{lesson.lead}</p>
+          <div className="guide-topics" key={active}>
+            {lesson.topics.map((topic, index) => (
+              <Topic
+                key={topic.title}
+                topic={topic}
+                number={
+                  active === 1 || active === 9 ? String(active + 1) : `${active + 1}.${index + 1}`
+                }
+                group={`lesson-${active}`}
+                initiallyOpen={index === 0}
+              />
+            ))}
+            {lesson.check && <KnowledgeCheck check={lesson.check} />}
+            <p className="guide-source">
+              <strong>Fuentes:</strong> {lesson.source}
+            </p>
+          </div>
+          <div className="guide-controls">
+            <button
+              type="button"
+              className="guide-done"
+              aria-pressed={isReviewed}
+              onClick={() =>
+                setReviewed((items) =>
+                  isReviewed ? items.filter((index) => index !== active) : [...items, active],
+                )
+              }
+            >
+              <Glyph name="check" size={17} />{" "}
+              {isReviewed ? "Capítulo revisado" : "Marcar como revisado"}
+            </button>
+            <div className="guide-pagination">
+              <button
+                type="button"
+                aria-label="Capítulo anterior"
+                disabled={active === 0}
+                onClick={() => moveTo(active - 1)}
+              >
+                <Glyph name="left" size={17} />
+              </button>
+              {active < lessons.length - 1 ? (
+                <button type="button" onClick={() => moveTo(active + 1)}>
+                  Siguiente <Glyph name="right" size={17} />
+                </button>
+              ) : (
+                <a href="#reflexion">
+                  Reflexión final <Glyph name="right" size={17} />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}

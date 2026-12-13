@@ -1,5 +1,7 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
 import { BrainArt, GlobeArt, RobotArt, SparkArt, TrendArt } from "./Illustrations";
+
+const LearningGuide = lazy(() => import("./LearningGuide"));
 
 const icons = {
   chip: (
@@ -103,7 +105,7 @@ const milestones = [
   {
     year: "1950",
     name: "Alan Turing",
-    text: "Propone el juego de imitación, conocido después como test de Turing, y abre el debate sobre cómo evaluar el comportamiento inteligente de una máquina.",
+    text: "Publica «Computing Machinery and Intelligence» y propone el juego de imitación, conocido después como test de Turing. Abre el debate sobre cómo evaluar el comportamiento inteligente de una máquina.",
     source: "Turing, 1950",
   },
   {
@@ -115,7 +117,7 @@ const milestones = [
   {
     year: "1958",
     name: "El perceptrón",
-    text: "Frank Rosenblatt publica un trabajo sobre un modelo temprano de red neuronal artificial que puede aprender a clasificar ciertos patrones.",
+    text: "Frank Rosenblatt publica un trabajo sobre un modelo temprano de red neuronal que aprende a clasificar ciertos patrones. No fue la primera idea de una red neuronal, pero sí un hito.",
     source: "Rosenblatt, 1958",
   },
   {
@@ -127,7 +129,7 @@ const milestones = [
   {
     year: "1966",
     name: "ELIZA",
-    text: "Joseph Weizenbaum presenta un programa que simula una conversación mediante reglas y patrones de texto. No comprendía el lenguaje como una persona.",
+    text: "Joseph Weizenbaum presenta un programa que simula una conversación mediante reglas y patrones de texto. Es un antecedente de los agentes conversacionales, pero no comprendía el lenguaje como una persona.",
     source: "Weizenbaum, 1966",
   },
   {
@@ -139,13 +141,13 @@ const milestones = [
   {
     year: "1997",
     name: "Deep Blue",
-    text: "El sistema de IBM vence a Garry Kasparov en un encuentro de ajedrez y demuestra el alcance de la búsqueda computacional en una tarea específica.",
+    text: "El sistema de IBM vence al campeón mundial Garry Kasparov en un encuentro bajo controles estándar y demuestra el alcance de la búsqueda computacional y la evaluación de posiciones.",
     source: "IBM, s. f.",
   },
   {
     year: "2012",
     name: "AlexNet",
-    text: "La red neuronal de Krizhevsky, Sutskever y Hinton logra un avance decisivo en el reconocimiento de imágenes e impulsa el aprendizaje profundo, sin haberlo inventado.",
+    text: "La red neuronal convolucional de Krizhevsky, Sutskever y Hinton logra un avance decisivo en el reconocimiento de imágenes e impulsa el aprendizaje profundo, sin haberlo inventado.",
     source: "Krizhevsky et al., 2012",
   },
   {
@@ -163,7 +165,7 @@ const milestones = [
   {
     year: "2020–2021",
     name: "GPT-3 y DALL·E",
-    text: "GPT-3 evidencia las capacidades de los modelos de lenguaje a gran escala. DALL·E muestra cómo generar imágenes a partir de descripciones textuales.",
+    text: "GPT-3 evidencia las capacidades de los modelos de lenguaje a gran escala. DALL·E muestra cómo generar imágenes a partir de descripciones textuales. La IA generativa gana visibilidad pública.",
     source: "Brown et al., 2020; Ramesh et al., 2021",
   },
   {
@@ -430,12 +432,15 @@ export default function App() {
                 {label}
               </a>
             ))}
+            <a className="mobile-reflection" href="#ruta" onClick={() => setMenuOpen(false)}>
+              Ruta de aprendizaje
+            </a>
             <a className="mobile-reflection" href="#reflexion" onClick={() => setMenuOpen(false)}>
               Reflexión final
             </a>
           </nav>
-          <a className="header-link" href="#reflexion">
-            Reflexión final <Icon name="external" size={15} />
+          <a className="header-link" href="#ruta">
+            Ruta de aprendizaje <Icon name="arrowDown" size={15} />
           </a>
         </div>
       </header>
@@ -485,7 +490,7 @@ export default function App() {
             <Icon name="grid" size={14} /> MAPA DE CONTENIDOS
           </span>
           <span className="board-line" />
-          <span>01 — 06</span>
+          <span>01 — 05</span>
         </div>
 
         <div className="bento">
@@ -587,7 +592,21 @@ export default function App() {
               </li>
             </ul>
           </Card>
+        </div>
 
+        <div id="ruta" className="scroll-mt-6" tabIndex={-1}>
+          <Suspense
+            fallback={
+              <p className="my-10 text-sm" role="status">
+                Cargando la ruta de aprendizaje…
+              </p>
+            }
+          >
+            <LearningGuide />
+          </Suspense>
+        </div>
+
+        <div className="bento">
           <Card
             id="reflexion"
             className="reflection-card"
