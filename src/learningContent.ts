@@ -1,3 +1,5 @@
+import { aiDefinition, aiDefinitionSource } from "./aiDefinition";
+
 type KeyPoint = [label: string, description: string];
 
 export type LessonTopic = {
@@ -22,12 +24,11 @@ export const lessons: Lesson[] = [
     label: "Qué es la IA",
     title: "¿Qué es la inteligencia artificial?",
     lead: "Un filtro de correo y un recomendador de ejercicios hacen cosas distintas. ¿Qué tienen en común?",
-    source: "OCDE, 2024; Russell y Norvig, 2020; Goodfellow et al., 2016; Miao y Holmes, 2023.",
+    source: aiDefinitionSource,
     topics: [
       {
         title: "Definición",
-        intro:
-          "La inteligencia artificial es un campo de la informática que desarrolla sistemas para resolver tareas que suelen requerir capacidades humanas, como reconocer patrones, interpretar el lenguaje o buscar soluciones.",
+        intro: aiDefinition,
         points: [
           [
             "Simular una capacidad",
