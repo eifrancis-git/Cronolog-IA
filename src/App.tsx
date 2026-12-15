@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
-import { aiDefinition, aiDefinitionSource } from "./aiDefinition";
+import { aiDefinitionSource, aiDefinitionSummary } from "./aiDefinition";
 import { BrainArt, GlobeArt, RobotArt, TrendArt } from "./Illustrations";
 
 const LearningGuide = lazy(() => import("./LearningGuide"));
@@ -377,7 +377,7 @@ export default function App() {
             id="definicion"
             className="definition-card map-card"
             title="¿Qué es la IA?"
-            description={aiDefinition}
+            description={aiDefinitionSummary}
             source={aiDefinitionSource}
             icon="brain"
           >
