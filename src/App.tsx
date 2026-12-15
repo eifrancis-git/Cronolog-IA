@@ -321,9 +321,6 @@ export default function App() {
       <main className="shell" id="contenido" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-kicker">
-              <span /> GUÍA VISUAL INTERACTIVA
-            </p>
             <h1 id="hero-title">
               <span>Inteligencia</span>{" "}
               <span className="hero-title-accent">
