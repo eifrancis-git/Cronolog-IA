@@ -200,11 +200,7 @@ function Card({
       <div className="map-card-copy">
         <h2 id={`${id}-title`}>{title}</h2>
         <p>{description}</p>
-        {source && (
-          <p className="map-card-source">
-            <strong>Fuentes:</strong> {source}
-          </p>
-        )}
+        {source && <p className="block-source">{source}</p>}
       </div>
       {children}
     </section>

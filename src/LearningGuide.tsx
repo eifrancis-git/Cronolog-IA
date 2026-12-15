@@ -338,6 +338,7 @@ function Topic({
             <p>{topic.note[1]}</p>
           </aside>
         )}
+        {topic.source && <p className="block-source">{topic.source}</p>}
       </div>
     </details>
   );

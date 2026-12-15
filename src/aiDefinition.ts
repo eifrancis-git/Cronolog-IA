@@ -3,4 +3,4 @@ export const aiDefinitionSummary =
 
 export const aiDefinition = `${aiDefinitionSummary} A diferencia de las personas, estos sistemas ejecutan operaciones matemáticas sin poseer conciencia, comprensión del contexto social ni criterio moral propio.`;
 
-export const aiDefinitionSource = "(Russell & Norvig, 2020; OCDE, 2024)";
+export const aiDefinitionSource = "Russell & Norvig (2020); OCDE (2024)";

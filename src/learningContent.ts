@@ -1,4 +1,4 @@
-import { aiDefinition, aiDefinitionSource } from "./aiDefinition";
+import { aiDefinition } from "./aiDefinition";
 
 type KeyPoint = [label: string, description: string];
 
@@ -9,6 +9,7 @@ export type LessonTopic = {
   example?: KeyPoint;
   note?: KeyPoint;
   feature?: string;
+  source?: string;
 };
 
 type Lesson = {
@@ -24,7 +25,7 @@ export const lessons: Lesson[] = [
     label: "Qué es la IA",
     title: "¿Qué es la inteligencia artificial?",
     lead: "Un filtro de correo y un recomendador de ejercicios hacen cosas distintas. ¿Qué tienen en común?",
-    source: aiDefinitionSource,
+    source: "(Russell & Norvig, 2020; OCDE, 2024)",
     topics: [
       {
         title: "Definición",
@@ -112,6 +113,7 @@ export const lessons: Lesson[] = [
       {
         title: "IA basada en reglas, predictiva y generativa",
         intro: "Una forma sencilla de distinguirlas es preguntar qué tarea cumple cada una.",
+        source: "Goodfellow et al. (2016); Miao & Holmes (2023)",
         points: [
           [
             "Reglas: aplicar instrucciones",

@@ -400,9 +400,14 @@
   line-height: 1.5;
 }
 
-.map-card-copy .map-card-source {
-  margin-top: 8px;
+.card p.block-source {
+  color: #555266;
   font-size: 12px;
+  line-height: 1.5;
+}
+
+.map-card-copy .block-source {
+  margin-top: 8px;
 }
 
 .robot-art {
