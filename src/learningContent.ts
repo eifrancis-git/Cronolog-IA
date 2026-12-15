@@ -22,7 +22,7 @@ type Lesson = {
 
 export const lessons: Lesson[] = [
   {
-    label: "Qué es la IA",
+    label: "¿Qué es la Inteligencia Artificial?",
     title: "¿Qué es la inteligencia artificial?",
     lead: "Un filtro de correo y un recomendador de ejercicios hacen cosas distintas. ¿Qué tienen en común?",
     source: "(Russell & Norvig, 2020; OCDE, 2024)",
