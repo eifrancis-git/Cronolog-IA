@@ -1,4 +1,4 @@
-import { aiDefinition } from "./aiDefinition";
+import { aiDefinition, aiDefinitionSource } from "./aiDefinition";
 
 type KeyPoint = [label: string, description: string];
 
@@ -30,6 +30,7 @@ export const lessons: Lesson[] = [
       {
         title: "Definición",
         intro: aiDefinition,
+        source: aiDefinitionSource,
         points: [
           [
             "Simular una capacidad",
@@ -59,6 +60,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Características y capacidades frecuentes",
+        source: aiDefinitionSource,
         intro:
           "Para entender una herramienta, fíjate en lo que recibe y en el resultado que entrega.",
         points: [
@@ -91,7 +93,8 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        title: "Cómo funciona un sistema de IA",
+        title: "¿Cómo funciona un sistema de IA?",
+        source: aiDefinitionSource,
         intro:
           "Recorre las etapas con el caso de un sistema que recomienda ejercicios de fracciones.",
         points: [
@@ -157,7 +160,7 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        title: "Cómo interpretar la cronología",
+        title: "¿Cómo interpretar la cronología?",
         intro:
           "Para leer una fecha, distingue entre proponer una idea, impulsar una técnica y hacer accesible una herramienta.",
         points: [
@@ -388,7 +391,7 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        title: "Cómo formular un prompt con intención pedagógica",
+        title: "¿Cómo formular un prompt con intención pedagógica?",
         intro:
           "Un prompt es la instrucción que das a la herramienta. En el ejemplo del ciclo del agua, selecciona cada parte para ver qué aporta al pedido.",
         feature: "prompt",
@@ -424,7 +427,7 @@ export const lessons: Lesson[] = [
       "Miao et al., 2021 y 2024; Miao y Holmes, 2023; Miao y Cukurova, 2024; UNESCO, 2019 y 2021.",
     topics: [
       {
-        title: "Qué se entiende por IA en educación",
+        title: "¿Qué se entiende por IA en educación?",
         intro:
           "Abarca el diseño, la selección y el uso de sistemas de IA para enseñar, aprender, evaluar, investigar o gestionar actividades educativas.",
         points: [
@@ -447,7 +450,7 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        title: "Cómo puede ayudar a los estudiantes",
+        title: "¿Cómo puede ayudar a los estudiantes?",
         points: [
           [
             "Comprender y practicar",
@@ -464,7 +467,7 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        title: "Cómo puede ayudar a los docentes",
+        title: "¿Cómo puede ayudar a los docentes?",
         points: [
           [
             "Preparar recursos",

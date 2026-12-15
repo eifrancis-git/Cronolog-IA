@@ -406,10 +406,6 @@
   line-height: 1.5;
 }
 
-.map-card-copy .block-source {
-  margin-top: 8px;
-}
-
 .robot-art {
   width: clamp(85px, 13vw, 159px);
   margin-block: -15px;

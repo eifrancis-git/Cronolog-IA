@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
-import { aiDefinitionSource, aiDefinitionSummary } from "./aiDefinition";
+import { aiDefinitionSummary } from "./aiDefinition";
 import { BrainArt, GlobeArt, RobotArt, TrendArt } from "./Illustrations";
 
 const LearningGuide = lazy(() => import("./LearningGuide"));
@@ -180,7 +180,6 @@ function Card({
   className,
   title,
   description,
-  source,
   icon,
   children,
 }: {
@@ -188,7 +187,6 @@ function Card({
   className: string;
   title: string;
   description: string;
-  source?: string;
   icon: keyof typeof icons;
   children?: ReactNode;
 }) {
@@ -200,7 +198,6 @@ function Card({
       <div className="map-card-copy">
         <h2 id={`${id}-title`}>{title}</h2>
         <p>{description}</p>
-        {source && <p className="block-source">{source}</p>}
       </div>
       {children}
     </section>
@@ -374,7 +371,6 @@ export default function App() {
             className="definition-card map-card"
             title="¿Qué es la IA?"
             description={aiDefinitionSummary}
-            source={aiDefinitionSource}
             icon="brain"
           >
             <RobotArt />
